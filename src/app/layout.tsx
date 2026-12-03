@@ -1,4 +1,4 @@
-import { Fraunces, Outfit } from "next/font/google";
+import { Manrope, Syne } from "next/font/google";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { Assistant } from "@/components/Assistant";
@@ -18,8 +18,8 @@ import { home } from "@/lib/seo";
 import { visitorIp, visitorPlace } from "@/lib/visitor-country";
 import "./globals.css";
 
-const display = Fraunces({ subsets: ["latin"], variable: "--font-display" });
-const sans = Outfit({ subsets: ["latin"], weight: ["400", "500", "600"], variable: "--font-sans" });
+const display = Syne({ subsets: ["latin"], weight: ["600", "700", "800"], variable: "--font-display" });
+const sans = Manrope({ subsets: ["latin"], weight: ["400", "500", "600", "700", "800"], variable: "--font-sans" });
 
 export const dynamic = "force-dynamic";
 

@@ -1,4 +1,5 @@
 import { Mark } from "@/components/Mark";
+import { SiteBar } from "@/components/SiteBar";
 import { SpendWatchCharts } from "@/components/SpendWatchCharts";
 import { getUser } from "@/lib/auth";
 import { getAccess, quotesFor, TRIAL_DAYS } from "@/lib/billing";
@@ -70,7 +71,7 @@ export default async function LandingPage() {
   return (
     <div className="site">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd()) }} />
-      <header className="site-bar">
+      <SiteBar>
         <a className="brand" href="/">
           <Mark />
           <span className="brand-name">AnodeH</span>
@@ -84,117 +85,115 @@ export default async function LandingPage() {
           <a href={user ? startHref : "/login"}>{user ? "Account" : "Log in"}</a>
           <a className="btn" href={startHref}>{startLabel}</a>
         </nav>
-      </header>
+      </SiteBar>
 
       <section className="hero">
-        <p className="kicker">Google Ads click protection · spam email monitoring</p>
-        <h1>Block the clicks that were never going to buy.</h1>
-        <p className="lede">
-          AnodeH scores invalid traffic on your Google Ads campaigns and writes the exclusions for you. It also watches the inbox for spam and phishing, so the same account protects ads and email.
-        </p>
-        <div className="hero-actions">
-          <a className="btn" href="#preview">See a sample</a>
-          <a className="btn ghost" href={startHref}>{startLabel}</a>
-        </div>
-      </section>
-
-      <section id="preview" className="preview">
-        <h2>The dashboard you get</h2>
-        <p className="lede">{sampleLead}</p>
-        <div className="preview-frame">
-          <div className="preview-top">
-            <div>
-              <strong>Google Ads 123-456-7890</strong>
-              <span>{visitLabel ? `Sample visit from ${visitLabel}` : "Sample week · not your live account"}</span>
-            </div>
-            <span className="offer-tag">What you see after you subscribe</span>
+        <div className="hero-copy">
+          <p className="hero-brand rise">AnodeH</p>
+          <h1 className="rise delay-1">Block the clicks that were never going to buy.</h1>
+          <p className="lede rise delay-2">
+            Scores invalid Google Ads traffic, writes the exclusions, and watches the inbox for spam on the same account.
+          </p>
+          <div className="hero-actions rise delay-3">
+            <a className="btn" href={startHref}>{startLabel}</a>
+            <a className="btn ghost" href="#preview">See a sample</a>
           </div>
-          <section className="metrics">
-            <article className="metric">
-              <span>Clicks</span>
-              <strong>1,284</strong>
-              <em>Last 7 days</em>
-            </article>
-            <article className="metric">
-              <span>Invalid rate</span>
-              <strong>18%</strong>
-              <em>231 flagged or blocked · 22 today</em>
-            </article>
-            <article className="metric">
-              <span>Estimated invalid cost</span>
-              <strong>{sample(64)}</strong>
-              <em>of {sample(467)} estimated</em>
-            </article>
-            <article className="metric">
-              <span>Exclusions</span>
-              <strong>86</strong>
-              <em>Fullest campaign 214/500</em>
-            </article>
-          </section>
-          <SpendWatchCharts model={sampleCharts} />
-          <section className="split">
-            <article className="card">
-              <span className="card-label">Exclusion room</span>
-              <div className="capacity">
-                <div className="track">
-                  <span style={{ width: "43%" }} />
-                </div>
-                <p className="note">Google Ads keeps about 500 IP exclusions per campaign. AnodeH uses that room on addresses likely to return.</p>
-              </div>
-              {campaigns.map((campaign, index) => (
-                <div className="cap-row" key={campaign.name}>
-                  <span>{campaign.name}</span>
-                  <span className="mono">{rooms[index]}/500</span>
-                </div>
-              ))}
-            </article>
-            <article className="card">
-              <span className="card-label">Same layout in your account</span>
-              <p className="note">
-                After you subscribe, the dashboard opens with this chart layout: blocked clicks over the week, spend saved, a pie of why traffic was invalid, and the exclusion room for Search and Display.
-              </p>
-            </article>
-          </section>
-          <article className="card preview-table">
-            <span className="card-label">Latest risky clicks</span>
-            <table>
-              <thead>
-                <tr>
-                  <th>When</th>
-                  <th>Campaign</th>
-                  <th>Source</th>
-                  <th>Score</th>
-                  <th>Why</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Today, 2:14 PM</td>
-                  <td>{campaigns[0].name}<div className="muted">{campaigns[0].keyword}</div></td>
-                  <td><div className="mono">203.0.113.24</div><div className="muted">Datacenter · {homeSource}</div></td>
-                  <td><span className="pill stop">82</span></td>
-                  <td>Datacenter, instant bounce</td>
-                </tr>
-                <tr>
-                  <td>Today, 11:02 AM</td>
-                  <td>{campaigns[1].name}<div className="muted">{campaigns[1].keyword}</div></td>
-                  <td><div className="mono">203.0.113.10</div><div className="muted">Home connection · {homeSource}</div></td>
-                  <td><span className="pill watch">71</span></td>
-                  <td>Repeat address, short visit</td>
-                </tr>
-                <tr>
-                  <td>Yesterday, 6:40 PM</td>
-                  <td>{campaigns[2].name}<div className="muted">{campaigns[2].keyword}</div></td>
-                  <td><div className="mono">203.0.113.33</div><div className="muted">VPN · {awaySource}</div></td>
-                  <td><span className="pill stop">88</span></td>
-                  <td>VPN, off-target country</td>
-                </tr>
-              </tbody>
-            </table>
-          </article>
         </div>
-        <div className="hero-actions">
-          <a className="btn" href={startHref}>{startLabel}</a>
+
+        <div className="hero-visual" id="preview">
+          <div className="preview-frame hero-preview float">
+            <div className="preview-top">
+              <div>
+                <strong>Google Ads 123-456-7890</strong>
+                <span>{visitLabel ? `Sample visit from ${visitLabel}` : "Sample week · not your live account"}</span>
+              </div>
+              <span className="offer-tag">What you see after you subscribe</span>
+            </div>
+            <p className="preview-caption">{sampleLead}</p>
+            <section className="metrics">
+              <article className="metric">
+                <span>Clicks</span>
+                <strong>1,284</strong>
+                <em>Last 7 days</em>
+              </article>
+              <article className="metric">
+                <span>Invalid rate</span>
+                <strong>18%</strong>
+                <em>231 flagged or blocked · 22 today</em>
+              </article>
+              <article className="metric">
+                <span>Estimated invalid cost</span>
+                <strong>{sample(64)}</strong>
+                <em>of {sample(467)} estimated</em>
+              </article>
+              <article className="metric">
+                <span>Exclusions</span>
+                <strong>86</strong>
+                <em>Fullest campaign 214/500</em>
+              </article>
+            </section>
+            <SpendWatchCharts model={sampleCharts} />
+            <section className="split">
+              <article className="card">
+                <span className="card-label">Exclusion room</span>
+                <div className="capacity">
+                  <div className="track">
+                    <span style={{ width: "43%" }} />
+                  </div>
+                  <p className="note">Google Ads keeps about 500 IP exclusions per campaign. AnodeH uses that room on addresses likely to return.</p>
+                </div>
+                {campaigns.map((campaign, index) => (
+                  <div className="cap-row" key={campaign.name}>
+                    <span>{campaign.name}</span>
+                    <span className="mono">{rooms[index]}/500</span>
+                  </div>
+                ))}
+              </article>
+              <article className="card">
+                <span className="card-label">Same layout in your account</span>
+                <p className="note">
+                  After you subscribe, the dashboard opens with this chart layout: blocked clicks over the week, spend saved, a pie of why traffic was invalid, and the exclusion room for Search and Display.
+                </p>
+              </article>
+            </section>
+            <article className="card preview-table">
+              <span className="card-label">Latest risky clicks</span>
+              <table>
+                <thead>
+                  <tr>
+                    <th>When</th>
+                    <th>Campaign</th>
+                    <th>Source</th>
+                    <th>Score</th>
+                    <th>Why</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Today, 2:14 PM</td>
+                    <td>{campaigns[0].name}<div className="muted">{campaigns[0].keyword}</div></td>
+                    <td><div className="mono">203.0.113.24</div><div className="muted">Datacenter · {homeSource}</div></td>
+                    <td><span className="pill stop">82</span></td>
+                    <td>Datacenter, instant bounce</td>
+                  </tr>
+                  <tr>
+                    <td>Today, 11:02 AM</td>
+                    <td>{campaigns[1].name}<div className="muted">{campaigns[1].keyword}</div></td>
+                    <td><div className="mono">203.0.113.10</div><div className="muted">Home connection · {homeSource}</div></td>
+                    <td><span className="pill watch">71</span></td>
+                    <td>Repeat address, short visit</td>
+                  </tr>
+                  <tr>
+                    <td>Yesterday, 6:40 PM</td>
+                    <td>{campaigns[2].name}<div className="muted">{campaigns[2].keyword}</div></td>
+                    <td><div className="mono">203.0.113.33</div><div className="muted">VPN · {awaySource}</div></td>
+                    <td><span className="pill stop">88</span></td>
+                    <td>VPN, off-target country</td>
+                  </tr>
+                </tbody>
+              </table>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -243,7 +242,7 @@ export default async function LandingPage() {
         </div>
       </section>
 
-      <section id="pricing" className="band">
+      <section id="pricing" className="band pricing">
         <h2>Simple pricing</h2>
         <p className="lede">One website starts with a 7-day free trial, then PayPal charges the regular price every 30 days until you cancel. Ten and twenty websites are half price for the first month. Growing businesses use those for multiple websites.{currencyNote}</p>
         <div className="plans">
