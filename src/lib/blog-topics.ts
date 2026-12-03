@@ -33,7 +33,7 @@ export const BLOG_TOPICS: BlogTopic[] = [
       {
         heading: "What the tag does on the page",
         paragraphs: [
-          "The tag sends the visit when the visitor leaves, or after eight seconds. Allowed and flagged visitors stay on your site. A blocked visitor is sent to anodeh.com/blocked.",
+          "The tag sends the visit when the visitor leaves, or after eight seconds. Allowed and flagged visitors stay on your site. A blocked visitor is sent to anodeh.co.za/blocked.",
           "Google Ads does not send the visitor IP on its own connection. Scoring and exclusions use the address the site tag sees on your domain.",
         ],
       },
@@ -386,14 +386,14 @@ export const BLOG_TOPICS: BlogTopic[] = [
     id: "blocked-page",
     title: "What happens when AnodeH sends a visitor to the blocked page",
     description:
-      "A blocked paid click is sent to anodeh.com/blocked. That stops the visit from acting like a real conversion on your domain.",
+      "A blocked paid click is sent to anodeh.co.za/blocked. That stops the visit from acting like a real conversion on your domain.",
     summary:
       "Blocking is visible on purpose. The visitor leaves your site, and Search or Display can receive an exclusion for the address.",
     sections: [
       {
         heading: "Why redirect",
         paragraphs: [
-          "Allowed and flagged visitors stay on the page. A blocked visitor is sent to anodeh.com/blocked so the session does not continue as a normal browse.",
+          "Allowed and flagged visitors stay on the page. A blocked visitor is sent to anodeh.co.za/blocked so the session does not continue as a normal browse.",
           "That keeps junk traffic from filling forms or firing events that look like success.",
         ],
       },

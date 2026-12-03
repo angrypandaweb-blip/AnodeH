@@ -6,7 +6,7 @@ import { clickPrice, monitoredFromAverage } from "./click-price";
 import { convertUsdCents, formatMoney, placeFor, reportCurrency } from "./residence-currency";
 import { reasonText } from "./score";
 
-const APP = "https://anodeh.com";
+const APP = "https://anodeh.co.za";
 export const SUPPORT_EMAIL = "support@anodeh.com";
 
 export type PurchaseReceipt = {
@@ -250,7 +250,7 @@ export async function sendSupportRequest(request: { userId: string; name: string
 }
 
 export function passwordResetLink(host: string, proto: string, token: string) {
-  const safeHost = /^[a-z0-9.-]+(?::\d+)?$/i.test(host) ? host : "anodeh.com";
+  const safeHost = /^[a-z0-9.-]+(?::\d+)?$/i.test(host) ? host : "anodeh.co.za";
   const local = safeHost.startsWith("localhost") || safeHost.startsWith("127.0.0.1");
   const protocol = proto === "http" && local ? "http" : "https";
   return `${protocol}://${safeHost}/reset-password?token=${encodeURIComponent(token)}`;

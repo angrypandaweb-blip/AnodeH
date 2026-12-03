@@ -1,7 +1,7 @@
-# Google Ads for anodeh.com — global, by country tier
+# Google Ads for anodeh.co.za — global, by country tier
 
 Market AnodeH as **Google Ads click protection + spam email monitoring**.  
-Final URL: `https://anodeh.com`  
+Final URL: `https://anodeh.co.za`  
 Conversion already on site: purchase tag `AW-18572224940` / `eQn1CPunubcdEKzT9pdF` (thank-you / PayPal success).
 
 **Start here for click-by-click UI steps:** [`google-ads-step-by-step.md`](./google-ads-step-by-step.md)  
@@ -46,9 +46,9 @@ Split US/GB when each can sustain learning; until then US+GB can share one campa
 
 | Ad group | Intent | Final URL |
 | --- | --- | --- |
-| Click fraud | Invalid / bot / fake clicks | `https://anodeh.com` |
-| Spam email | Inbox / phishing monitoring | `https://anodeh.com/#spam` |
-| Brand | AnodeH | `https://anodeh.com` |
+| Click fraud | Invalid / bot / fake clicks | `https://anodeh.co.za` |
+| Spam email | Inbox / phishing monitoring | `https://anodeh.co.za/#spam` |
+| Brand | AnodeH | `https://anodeh.co.za` |
 
 ### Keywords (phrase + exact; start phrase)
 

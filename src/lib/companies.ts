@@ -15,7 +15,7 @@ function storedClickPrice(value: unknown): string {
 export function companyList(stored: string | undefined, primary: string, extra: string | undefined, adsAccount: string): Company[] {
   const saved = parseCompanies(stored);
   if (saved.length) return saved;
-  const domains = coveredDomains(primary, extra).filter((domain) => domain !== "anodeh.com");
+  const domains = coveredDomains(primary, extra).filter((domain) => domain !== "anodeh.com" && domain !== "anodeh.co.za");
   const account = normalizeAdsAccount(adsAccount) || "";
   return domains.map((domain, index) => ({ domain, adsAccount: index === 0 ? account : "", clickPrice: "" }));
 }

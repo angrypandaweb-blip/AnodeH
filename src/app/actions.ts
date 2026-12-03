@@ -434,7 +434,7 @@ export async function requestPasswordReset(formData: FormData) {
     now + 30 * 60,
   ]);
   const headerList = await headers();
-  const host = headerList.get("x-forwarded-host") ?? headerList.get("host") ?? "anodeh.com";
+  const host = headerList.get("x-forwarded-host") ?? headerList.get("host") ?? "anodeh.co.za";
   const proto = headerList.get("x-forwarded-proto") ?? "https";
   const sent = await sendPasswordReset(user.email, user.name, passwordResetLink(host, proto, token));
   if (!sent.ok) {

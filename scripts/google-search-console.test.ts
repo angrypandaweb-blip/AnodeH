@@ -18,9 +18,9 @@ async function main() {
   process.env.GOOGLE_CLIENT_ID = "client";
   process.env.GOOGLE_CLIENT_SECRET = "secret";
   process.env.GOOGLE_SEARCH_CONSOLE_REFRESH_TOKEN = "refresh";
-  process.env.GOOGLE_SEARCH_CONSOLE_SITE = "sc-domain:anodeh.com";
+  process.env.GOOGLE_SEARCH_CONSOLE_SITE = "sc-domain:anodeh.co.za";
   assert.equal(googleSearchConsoleConfigured(), true);
-  assert.equal(__test.googleSearchConsoleSite(), "sc-domain:anodeh.com");
+  assert.equal(__test.googleSearchConsoleSite(), "sc-domain:anodeh.co.za");
 
   const originalFetch = globalThis.fetch;
   const calls: Array<{ url: string; method?: string }> = [];
@@ -31,7 +31,7 @@ async function main() {
       return Response.json({ access_token: "access-token" });
     }
     if (url.includes("webmasters/v3/sites/")) {
-      assert.match(url, /sc-domain%3Aanodeh\.com/);
+      assert.match(url, /sc-domain%3Aanodeh\.co\.za/);
       assert.match(url, /sitemap\.xml/);
       assert.equal(init?.method, "PUT");
       const headers = init?.headers as Record<string, string>;

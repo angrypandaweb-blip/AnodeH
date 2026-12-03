@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const SITE = "https://anodeh.com";
+export const SITE = "https://anodeh.co.za";
 
 export const home = {
   title: "AnodeH — Block the clicks that were never going to buy",

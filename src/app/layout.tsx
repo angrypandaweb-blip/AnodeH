@@ -24,7 +24,7 @@ const sans = Manrope({ subsets: ["latin"], weight: ["400", "500", "600", "700", 
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  metadataBase: new URL("https://anodeh.com"),
+  metadataBase: new URL("https://anodeh.co.za"),
   title: { default: "AnodeH", template: "%s · AnodeH" },
   description: home.description,
   applicationName: "AnodeH",
@@ -50,7 +50,7 @@ export const metadata = {
   openGraph: {
     type: "website",
     siteName: "AnodeH",
-    url: "https://anodeh.com",
+    url: "https://anodeh.co.za",
     title: home.title,
     description: home.description,
   },
@@ -90,7 +90,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <GoogleTag />
           {children}
           <Assistant prices={prices} />
-          <script src="https://anodeh.com/cf.js" data-key="cf_502ff663e79ffa28" async />
+          <script src="https://anodeh.co.za/cf.js" data-key="cf_502ff663e79ffa28" async />
         </body>
       </html>
     );
@@ -163,7 +163,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </div>
         <GoogleTag />
         <Assistant prices={prices} />
-        <script src="https://anodeh.com/cf.js" data-key="cf_502ff663e79ffa28" async />
+        <script src="https://anodeh.co.za/cf.js" data-key="cf_502ff663e79ffa28" async />
       </body>
     </html>
   );
