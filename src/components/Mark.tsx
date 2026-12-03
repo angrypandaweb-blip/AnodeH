@@ -1,5 +1,5 @@
 export function Mark({ tone = "brand" }: { tone?: "brand" | "light" }) {
-  const shield = tone === "brand" ? "#0b3d91" : "#efe7d8";
+  const shield = tone === "brand" ? "#0a3578" : "#efe7d8";
   const cursor = tone === "brand" ? "#ffffff" : "#14211b";
   const slash = tone === "brand" ? "#ff6a00" : "#e0b15a";
 
