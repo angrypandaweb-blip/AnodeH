@@ -524,7 +524,7 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
   --cc-accent: #ff6a00;
   --cc-accent-deep: #e25700;
   --cc-btn-ink: #fff8f2;
-  --cc-steel: #3f7fe8;
+  --cc-steel: #4d8dff;
   --cc-amber: #ffb547;
   --cc-danger: #ff6b6b;
   --cc-radius: 22px;
@@ -532,7 +532,7 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
   position: relative;
   isolation: isolate;
   min-height: 100vh;
-  background: #090b10;
+  background: #080b12;
   color: var(--cc-ink);
   font-family: var(--font-sans), system-ui, sans-serif;
   overflow-x: clip;
@@ -544,10 +544,11 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(1000px 560px at 8% -8%, rgba(255, 106, 0, 0.22), transparent 58%),
-    radial-gradient(860px 500px at 92% 4%, rgba(63, 127, 232, 0.18), transparent 55%),
-    radial-gradient(700px 480px at 50% 108%, rgba(255, 106, 0, 0.12), transparent 52%),
-    linear-gradient(180deg, #07090e 0%, #11151d 42%, #090b10 100%);
+    radial-gradient(1100px 640px at 12% -6%, rgba(77, 141, 255, 0.34), transparent 60%),
+    radial-gradient(920px 560px at 92% 0%, rgba(77, 141, 255, 0.28), transparent 58%),
+    radial-gradient(760px 520px at 70% 110%, rgba(77, 141, 255, 0.16), transparent 55%),
+    radial-gradient(700px 420px at 6% 88%, rgba(255, 106, 0, 0.1), transparent 58%),
+    linear-gradient(180deg, #060912 0%, #0d1420 44%, #080b12 100%);
 }
 .site::after {
   content: "";
@@ -739,11 +740,11 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
 .hero-visual::before {
   content: "";
   position: absolute;
-  width: min(520px, 90%);
-  height: min(520px, 90%);
+  width: min(560px, 94%);
+  height: min(560px, 94%);
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 106, 0, 0.22), transparent 68%);
-  filter: blur(14px);
+  background: radial-gradient(circle, rgba(77, 141, 255, 0.32), transparent 68%);
+  filter: blur(16px);
   z-index: 0;
 }
 .reassure { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin: 22px 0 0; padding: 0; list-style: none; color: var(--cc-muted); font-size: 14px; }
@@ -880,7 +881,7 @@ button:disabled { opacity: 0.55; cursor: not-allowed; }
   border-radius: var(--cc-radius);
   border: 1px solid var(--cc-line);
   background:
-    radial-gradient(700px 240px at 50% 0%, rgba(255, 106, 0, 0.18), transparent 60%),
+    radial-gradient(700px 240px at 50% 0%, rgba(77, 141, 255, 0.22), transparent 60%),
     var(--cc-panel);
 }
 .close h2 {
