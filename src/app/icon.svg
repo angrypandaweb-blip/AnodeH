@@ -1,19 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
-  <defs>
-    <radialGradient id="glow" cx="50%" cy="42%" r="55%">
-      <stop offset="0%" stop-color="#4d8dff" stop-opacity="0.55" />
-      <stop offset="100%" stop-color="#080b12" stop-opacity="0" />
-    </radialGradient>
-  </defs>
-  <rect width="24" height="24" rx="5" fill="#080b12" />
-  <circle cx="12" cy="11" r="10" fill="url(#glow)" />
+  <rect x="0.5" y="0.5" width="23" height="23" rx="6" fill="#0a0c10" />
   <path
-    d="M12 1.7 20.6 5.3v6.7c0 4.8-3.5 8.2-8.6 9.9-5.1-1.7-8.6-5.1-8.6-9.9V5.3L12 1.7Z"
-    fill="#0a3578"
+    d="M12 3.2 18.4 6v5.2c0 4.1-2.9 7.1-6.4 8.4C8.5 18.3 5.6 15.3 5.6 11.2V6L12 3.2Z"
+    fill="#5585ef"
   />
   <path
-    d="M8.6 7.4v8.1l2.1-1.8 1.7 3.3 1.4-.7-1.7-3.3 2.6-.3L8.6 7.4Z"
-    fill="#ffffff"
+    d="M12 4.1 17.4 6.5v4.7c0 3.6-2.5 6.2-5.4 7.3-2.9-1.1-5.4-3.7-5.4-7.3V6.5L12 4.1Z"
+    fill="#2563eb"
   />
-  <path d="M7.4 16.2 15.8 8" stroke="#ff6a00" stroke-width="1.8" stroke-linecap="round" />
+  <path d="M8.7 11.7 10.7 13.7" stroke="#ff6a00" stroke-width="2.4" stroke-linecap="round" />
+  <path d="M10.7 13.7 15.4 8.8" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" />
 </svg>

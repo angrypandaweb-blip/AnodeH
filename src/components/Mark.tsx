@@ -1,20 +1,25 @@
 export function Mark({ tone = "brand" }: { tone?: "brand" | "light" }) {
-  const shield = tone === "brand" ? "#0a3578" : "#efe7d8";
-  const cursor = tone === "brand" ? "#ffffff" : "#14211b";
-  const slash = tone === "brand" ? "#ff6a00" : "#e0b15a";
+  // Dark phone-tile setup + shield check = fraud protect (not the AI messenger bubble).
+  const plate = tone === "brand" ? "#0a0c10" : "#efe7d8";
+  const blue = tone === "brand" ? "#2563eb" : "#c7b79a";
+  const edge = tone === "brand" ? "#5585ef" : "#d9ccb3";
+  const tick = tone === "brand" ? "#ffffff" : "#14211b";
+  const accent = tone === "brand" ? "#ff6a00" : "#c2410c";
 
   return (
     <span className="mark" aria-hidden>
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+        <rect x="0.5" y="0.5" width="23" height="23" rx="6" fill={plate} />
         <path
-          d="M12 1.7 20.6 5.3v6.7c0 4.8-3.5 8.2-8.6 9.9-5.1-1.7-8.6-5.1-8.6-9.9V5.3L12 1.7Z"
-          fill={shield}
+          d="M12 3.2 18.4 6v5.2c0 4.1-2.9 7.1-6.4 8.4C8.5 18.3 5.6 15.3 5.6 11.2V6L12 3.2Z"
+          fill={edge}
         />
         <path
-          d="M8.6 7.4v8.1l2.1-1.8 1.7 3.3 1.4-.7-1.7-3.3 2.6-.3L8.6 7.4Z"
-          fill={cursor}
+          d="M12 4.1 17.4 6.5v4.7c0 3.6-2.5 6.2-5.4 7.3-2.9-1.1-5.4-3.7-5.4-7.3V6.5L12 4.1Z"
+          fill={blue}
         />
-        <path d="M7.4 16.2 15.8 8" stroke={slash} strokeWidth="1.8" strokeLinecap="round" />
+        <path d="M8.7 11.7 10.7 13.7" stroke={accent} strokeWidth="2.4" strokeLinecap="round" />
+        <path d="M10.7 13.7 15.4 8.8" stroke={tick} strokeWidth="2.4" strokeLinecap="round" />
       </svg>
     </span>
   );
