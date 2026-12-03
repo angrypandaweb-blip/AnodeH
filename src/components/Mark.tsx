@@ -1,17 +1,20 @@
 export function Mark({ tone = "brand" }: { tone?: "brand" | "light" }) {
-  // CrewLyft-style: solid blue squircle, bold white letter, orange accent bar.
-  const plate = tone === "brand" ? "#2563eb" : "#efe7d8";
-  const edge = tone === "brand" ? "#5585ef" : "#e5d9c4";
+  // Dark app-icon setup (like the phone tile), with a blue circle + A + orange bar.
+  // Not the AI messenger bubble — AnodeH’s own mark.
+  const plate = tone === "brand" ? "#0a0c10" : "#efe7d8";
+  const blue = tone === "brand" ? "#2563eb" : "#c7b79a";
+  const edge = tone === "brand" ? "#5585ef" : "#d9ccb3";
   const letter = tone === "brand" ? "#ffffff" : "#14211b";
   const accent = tone === "brand" ? "#ff6a00" : "#c2410c";
 
   return (
     <span className="mark" aria-hidden>
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-        <rect x="0.5" y="0.5" width="23" height="23" rx="6" fill={edge} />
-        <rect x="1.35" y="1.35" width="21.3" height="21.3" rx="5.2" fill={plate} />
-        <path d="M7.2 18.2 12 5.2l4.8 13" stroke={letter} strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
-        <path d="M9.7 12.6h4.6" stroke={accent} strokeWidth="2.6" strokeLinecap="round" />
+        <rect x="0.5" y="0.5" width="23" height="23" rx="6" fill={plate} />
+        <circle cx="12" cy="12" r="8.1" fill={edge} />
+        <circle cx="12" cy="12" r="7.35" fill={blue} />
+        <path d="M8.2 16.6 12 6.8l3.8 9.8" stroke={letter} strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M10.1 12.5h3.8" stroke={accent} strokeWidth="2.2" strokeLinecap="round" />
       </svg>
     </span>
   );
