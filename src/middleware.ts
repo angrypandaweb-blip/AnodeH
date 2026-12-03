@@ -8,5 +8,5 @@ export function middleware(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/((?!_next/static|_next/image|favicon\\.ico|favicon-48\\.png|favicon-96\\.png|logo\\.png|icon\\.svg|icon\\.png|apple-icon(?:\\.png)?|opengraph-image(?:\\.png)?).*)"],
+  matcher: ["/((?!_next/static|_next/image|favicon\\.ico|favicon-48\\.png|favicon-96\\.png|logo\\.png|icon\\.svg|icon\\.png|icon-192\\.png|icon-512\\.png|manifest\\.webmanifest|apple-icon(?:\\.png)?|opengraph-image(?:\\.png)?).*)"],
 };
