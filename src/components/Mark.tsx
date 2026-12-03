@@ -1,20 +1,17 @@
 export function Mark({ tone = "brand" }: { tone?: "brand" | "light" }) {
-  const shield = tone === "brand" ? "#0a3578" : "#efe7d8";
-  const cursor = tone === "brand" ? "#ffffff" : "#14211b";
-  const slash = tone === "brand" ? "#ff6a00" : "#e0b15a";
+  // CrewLyft-style: solid blue squircle, bold white letter, orange accent bar.
+  const plate = tone === "brand" ? "#2563eb" : "#efe7d8";
+  const edge = tone === "brand" ? "#5585ef" : "#e5d9c4";
+  const letter = tone === "brand" ? "#ffffff" : "#14211b";
+  const accent = tone === "brand" ? "#ff6a00" : "#c2410c";
 
   return (
     <span className="mark" aria-hidden>
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-        <path
-          d="M12 1.7 20.6 5.3v6.7c0 4.8-3.5 8.2-8.6 9.9-5.1-1.7-8.6-5.1-8.6-9.9V5.3L12 1.7Z"
-          fill={shield}
-        />
-        <path
-          d="M8.6 7.4v8.1l2.1-1.8 1.7 3.3 1.4-.7-1.7-3.3 2.6-.3L8.6 7.4Z"
-          fill={cursor}
-        />
-        <path d="M7.4 16.2 15.8 8" stroke={slash} strokeWidth="1.8" strokeLinecap="round" />
+        <rect x="0.5" y="0.5" width="23" height="23" rx="6" fill={edge} />
+        <rect x="1.35" y="1.35" width="21.3" height="21.3" rx="5.2" fill={plate} />
+        <path d="M7.2 18.2 12 5.2l4.8 13" stroke={letter} strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M9.7 12.6h4.6" stroke={accent} strokeWidth="2.6" strokeLinecap="round" />
       </svg>
     </span>
   );
