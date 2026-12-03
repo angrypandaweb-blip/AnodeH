@@ -21,7 +21,7 @@ async function main() {
   const result = await submitIndexNow([`${SITE}/blog/demo`, `${SITE}/blog`]);
   assert.equal(result.ok, true);
   assert.deepEqual(sawBody, {
-    host: "anodeh.com",
+    host: "anodeh.co.za",
     key: INDEXNOW_KEY,
     keyLocation: `${SITE}/${INDEXNOW_KEY}.txt`,
     urlList: [`${SITE}/blog/demo`, `${SITE}/blog`],

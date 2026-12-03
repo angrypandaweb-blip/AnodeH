@@ -42,13 +42,13 @@ Learn more
 **Website URL**
 
 ```
-https://anodeh.com
+https://anodeh.co.za
 ```
 
 **Display link** (optional)
 
 ```
-anodeh.com
+anodeh.co.za
 ```
 
 ## Short primary text (if Meta truncates)
@@ -61,5 +61,5 @@ Google Ads click protection. AnodeH blocks invalid traffic and writes the exclus
 
 1. Campaign objective: **Sales**
 2. Ad setup: **Create ad** → **Single image or video**
-3. Destination: `https://anodeh.com`
+3. Destination: `https://anodeh.co.za`
 4. Before scaling spend, add a Meta Pixel with CompleteRegistration + Purchase events

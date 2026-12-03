@@ -10,7 +10,7 @@ Related docs:
 - Paste-ready ads → [`google-ads-COPY.md`](./google-ads-COPY.md)
 - SA-only notes → [`google-ads-south-africa.md`](./google-ads-south-africa.md)
 
-Final URL: `https://anodeh.com`  
+Final URL: `https://anodeh.co.za`  
 Conversion (already on site): `AW-18572224940` / `eQn1CPunubcdEKzT9pdF`
 
 ---
@@ -19,11 +19,11 @@ Conversion (already on site): `AW-18572224940` / `eQn1CPunubcdEKzT9pdF`
 
 Full UI walkthrough: [`google-ads-purchase-conversion.md`](./google-ads-purchase-conversion.md)
 
-1. Open `https://anodeh.com` and confirm the homepage shows **7-day free trial** and **spam email monitoring**.
-2. Open `https://anodeh.com/register?plan=month` and confirm signup works.
+1. Open `https://anodeh.co.za` and confirm the homepage shows **7-day free trial** and **spam email monitoring**.
+2. Open `https://anodeh.co.za/register?plan=month` and confirm signup works.
 3. In Google Ads → **Goals** → **Conversions** → **+ Create conversion action** (or open the existing purchase action).
 4. On **Choose data sources**, select **Conversions on a website** — not phone calls, not app, not offline.
-5. Domain: `anodeh.com`. Use the **existing** Google tag `AW-18572224940` already on the site.
+5. Domain: `anodeh.co.za`. Use the **existing** Google tag `AW-18572224940` already on the site.
 6. Confirm the purchase action matches label `eQn1CPunubcdEKzT9pdF` (thank-you page fires it after PayPal). Mark it **Primary**.
 7. Do not create a second purchase conversion.
 8. Test a checkout that reaches `/thank-you?purchase=…` and confirm the conversion can record.
@@ -78,10 +78,10 @@ nude
 
 | Label | URL |
 | --- | --- |
-| Pricing | `https://anodeh.com/#pricing` |
-| Spam email | `https://anodeh.com/#spam` |
-| Free trial | `https://anodeh.com/register?plan=month` |
-| Dashboard sample | `https://anodeh.com/#preview` |
+| Pricing | `https://anodeh.co.za/#pricing` |
+| Spam email | `https://anodeh.co.za/#spam` |
+| Free trial | `https://anodeh.co.za/register?plan=month` |
+| Dashboard sample | `https://anodeh.co.za/#preview` |
 
 3. Create callouts: `7-Day Free Trial` · `Writes IP Exclusions` · `Spam Inbox Monitoring` · `Search & Display Ready` · `PayPal Billing`
 4. Structured snippet — Header **Types** — Values: `Datacenter clicks`, `VPN exits`, `Repeat IPs`, `Instant bounces`, `Phishing mail`
@@ -142,7 +142,7 @@ Create **three** ad groups in each campaign:
 
 #### Ad group 1 — `Click fraud`
 
-Final URL: `https://anodeh.com`
+Final URL: `https://anodeh.co.za`
 
 Keywords (phrase + exact):
 
@@ -159,7 +159,7 @@ Keywords (phrase + exact):
 
 #### Ad group 2 — `Spam email`
 
-Final URL: `https://anodeh.com/#spam`
+Final URL: `https://anodeh.co.za/#spam`
 
 ```
 "spam email monitoring"
@@ -171,7 +171,7 @@ Final URL: `https://anodeh.com/#spam`
 
 #### Ad group 3 — `Brand`
 
-Final URL: `https://anodeh.com`
+Final URL: `https://anodeh.co.za`
 
 ```
 [anodeh]

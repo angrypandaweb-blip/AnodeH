@@ -6,7 +6,7 @@ AnodeH already fires a **website purchase** conversion on the thank-you page aft
 | --- | --- |
 | Google tag ID | `AW-18572224940` |
 | Purchase conversion | `AW-18572224940/eQn1CPunubcdEKzT9pdF` |
-| Page that fires it | `https://anodeh.com/thank-you?purchase=…` |
+| Page that fires it | `https://anodeh.co.za/thank-you?purchase=…` |
 | Code | `src/components/PurchaseConversion.tsx` + `src/lib/google-conversion.ts` |
 
 You need a **website** conversion in Google Ads that matches that tag — not phone calls, not app, not offline.
@@ -25,7 +25,7 @@ On **Goals → Conversions → Summary → + Create conversion action → Choose
 | Conversions offline | No |
 
 1. Click **Conversions on a website** (mouse / target icon).
-2. Enter domain: `anodeh.com`
+2. Enter domain: `anodeh.co.za`
 3. Continue / scan or skip to manual setup if Google cannot auto-detect every event.
 
 ---
@@ -68,7 +68,7 @@ Do **not** install a second Google tag snippet that replaces the existing one.
 ## Verify it works
 
 1. Complete a real or test checkout that lands on `/thank-you?purchase=SOME_ID` (you must be logged in; unpaid accounts may still open thank-you).
-2. Or open (while logged in): `https://anodeh.com/thank-you?purchase=TEST_ID_123` — the page may auto-continue to Settings; the conversion still fires first.
+2. Or open (while logged in): `https://anodeh.co.za/thank-you?purchase=TEST_ID_123` — the page may auto-continue to Settings; the conversion still fires first.
 3. In Chrome DevTools → Network, filter `conversion` / `googleadservices` and confirm a hit like:
    - `googleadservices.com/pagead/conversion/18572224940/…`
    - `label=eQn1CPunubcdEKzT9pdF`

@@ -29,7 +29,7 @@ type PaypalPayload = {
 };
 
 const base = process.env.PAYPAL_ENV === "live" ? "https://api-m.paypal.com" : "https://api-m.sandbox.paypal.com";
-const origin = process.env.SMOKE_ORIGIN || "https://anodeh.com";
+const origin = process.env.SMOKE_ORIGIN || "https://anodeh.co.za";
 
 function fail(message: string): never {
   console.error(message);

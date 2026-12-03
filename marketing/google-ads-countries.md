@@ -1,6 +1,6 @@
 # AnodeH Google Ads — where to advertise (and what to exclude)
 
-AnodeH sells **Google Ads click protection + spam email monitoring** (`https://anodeh.com`). PayPal collects USD; the site already localizes currency for the countries in `src/lib/residence-currency.ts`.
+AnodeH sells **Google Ads click protection + spam email monitoring** (`https://anodeh.co.za`). PayPal collects USD; the site already localizes currency for the countries in `src/lib/residence-currency.ts`.
 
 **Different countries get different tiers** — separate campaigns, budgets, and copy. Do not mix US CPC with India CPC in one campaign.
 

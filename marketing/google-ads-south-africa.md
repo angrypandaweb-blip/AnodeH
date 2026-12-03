@@ -1,4 +1,4 @@
-# Google Ads for anodeh.com — South Africa only
+# Google Ads for anodeh.co.za — South Africa only
 
 Advertise AnodeH as **Google Ads click protection + spam email monitoring** to South African buyers.
 
@@ -10,7 +10,7 @@ Prefer **Conversions** (Sales / Subscribe), not Traffic alone.
 
 1. In Google Ads → **Goals** / **Conversions**, confirm the AnodeH purchase conversion is recording (thank-you / PayPal success).
 2. Create a campaign with objective **Sales** / **Website conversions** (or Search with conversion bidding).
-3. Conversion action: the existing AnodeH purchase / subscribe event on `anodeh.com`.
+3. Conversion action: the existing AnodeH purchase / subscribe event on `anodeh.co.za`.
 
 If conversion volume is still low, start with **Maximize clicks** or **Maximize conversions** with a low target CPA, then switch fully to conversions after ~30 purchases.
 
@@ -29,7 +29,7 @@ If conversion volume is still low, start with **Maximize clicks** or **Maximize 
 
 ## Destination
 
-- Final URL: `https://anodeh.com`
+- Final URL: `https://anodeh.co.za`
 - Prefer landing on `/` or `/register?plan=month` (1 website free trial)
 - Optional: `/#spam` when the search is about inbox / phishing
 
@@ -78,24 +78,24 @@ Pin or rotate these. Stay within Google limits (headlines ≤30 chars, descripti
 
 ### Paths (display URL)
 
-- `anodeh.com` / `click-protection`
-- `anodeh.com` / `spam-email`
+- `anodeh.co.za` / `click-protection`
+- `anodeh.co.za` / `spam-email`
 
 ### Final URL
 
-`https://anodeh.com`
+`https://anodeh.co.za`
 
 ## Ad group split (recommended)
 
 1. **Click fraud** — keywords above under click protection; RSA headlines 1–3, 6–8
-2. **Spam email** — spam keywords; RSA headlines 4–6, 9; final URL `https://anodeh.com/#spam` or `/`
+2. **Spam email** — spam keywords; RSA headlines 4–6, 9; final URL `https://anodeh.co.za/#spam` or `/`
 
 Shared sitelinks:
 
-- Pricing → `https://anodeh.com/#pricing`
-- Spam email → `https://anodeh.com/#spam`
-- Free trial → `https://anodeh.com/register?plan=month`
-- How it works → `https://anodeh.com/#preview`
+- Pricing → `https://anodeh.co.za/#pricing`
+- Spam email → `https://anodeh.co.za/#spam`
+- Free trial → `https://anodeh.co.za/register?plan=month`
+- How it works → `https://anodeh.co.za/#preview`
 
 ## Budget
 

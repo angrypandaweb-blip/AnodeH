@@ -5,7 +5,7 @@ export function GET() {
   var el = document.currentScript;
   if (!el) return;
   var key = el.getAttribute("data-key") || "";
-  var blockUrl = el.getAttribute("data-block-url") || "https://anodeh.com/blocked";
+  var blockUrl = el.getAttribute("data-block-url") || "https://anodeh.co.za/blocked";
   var endpoint = new URL("/api/clicks", el.src).toString();
   var started = Date.now();
   var engaged = false;
@@ -27,7 +27,8 @@ export function GET() {
     });
   }
   function onAnodeh() {
-    return location.hostname === "anodeh.com" || location.hostname === "www.anodeh.com";
+    var host = location.hostname;
+    return host === "anodeh.co.za" || host === "www.anodeh.co.za" || host === "anodeh.com" || host === "www.anodeh.com";
   }
   function send(redirectIfBlocked) {
     if (sent) return;

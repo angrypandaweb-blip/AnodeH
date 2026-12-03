@@ -41,7 +41,7 @@ export default async function SettingsPage({
     getAccess(),
   ]);
   const companies = user && access.sites > 1 ? await loadCompanies(user.id) : null;
-  const domains = coveredDomains(policy.domain, domainRecord).filter((domain) => domain !== "anodeh.com");
+  const domains = coveredDomains(policy.domain, domainRecord).filter((domain) => domain !== "anodeh.com" && domain !== "anodeh.co.za");
   const siteLabel = access.sites === 1 ? "1 website" : `${access.sites} websites`;
   const currency = placeFor(user?.country || "", user?.email || "").currency;
   const mailError = user ? await lastMailError(user.id) : "";
@@ -290,7 +290,7 @@ export default async function SettingsPage({
           <form action={saveTrackedDomain} className="form-grid">
             <label>
               Domain to track
-              <input type="text" name="domain" defaultValue={policy.domain.toLowerCase() === "anodeh.com" ? "" : policy.domain} placeholder="example.com" required />
+              <input type="text" name="domain" defaultValue={["anodeh.com", "anodeh.co.za"].includes(policy.domain.toLowerCase()) ? "" : policy.domain} placeholder="example.com" required />
               <small>This is the site where the tag is pasted.</small>
             </label>
             <div>
@@ -298,7 +298,7 @@ export default async function SettingsPage({
             </div>
           </form>
         )}
-        <p className="note">Paste this on {(companies ? companies.companies.length : domains.length) > 1 ? "each website above" : (companies?.companies[0]?.domain || domains[0] || "the website you add")}. It sends the visit when the visitor leaves, or after eight seconds. A blocked visitor is then sent to anodeh.com/blocked. Allowed and flagged visitors stay on the page.</p>
+        <p className="note">Paste this on {(companies ? companies.companies.length : domains.length) > 1 ? "each website above" : (companies?.companies[0]?.domain || domains[0] || "the website you add")}. It sends the visit when the visitor leaves, or after eight seconds. A blocked visitor is then sent to anodeh.co.za/blocked. Allowed and flagged visitors stay on the page.</p>
         <pre className="snippet">{snippet}</pre>
       </article>
 

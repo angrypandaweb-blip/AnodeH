@@ -1,8 +1,8 @@
 # Google Ads RSA — paste-ready by country tier
 
-Final URL (default): `https://anodeh.com`  
-Spam ad group URL: `https://anodeh.com/#spam`  
-Trial sitelink: `https://anodeh.com/register?plan=month`
+Final URL (default): `https://anodeh.co.za`  
+Spam ad group URL: `https://anodeh.co.za/#spam`  
+Trial sitelink: `https://anodeh.co.za/register?plan=month`
 
 Headlines ≤30 characters. Descriptions ≤90 characters.
 
@@ -38,8 +38,8 @@ Invalid traffic off your budget. Flagged spam moved to Junk with owner alerts. S
 
 ### Paths
 
-- `anodeh.com` / `click-protection`
-- `anodeh.com` / `spam-email`
+- `anodeh.co.za` / `click-protection`
+- `anodeh.co.za` / `spam-email`
 
 ---
 
@@ -185,10 +185,10 @@ Invalid traffic off your budget. Flagged spam moved to Junk with owner alerts. S
 
 | Label | URL |
 | --- | --- |
-| Pricing | https://anodeh.com/#pricing |
-| Spam email | https://anodeh.com/#spam |
-| Free trial | https://anodeh.com/register?plan=month |
-| Dashboard sample | https://anodeh.com/#preview |
+| Pricing | https://anodeh.co.za/#pricing |
+| Spam email | https://anodeh.co.za/#spam |
+| Free trial | https://anodeh.co.za/register?plan=month |
+| Dashboard sample | https://anodeh.co.za/#preview |
 
 ## Shared callouts
 
