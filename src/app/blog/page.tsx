@@ -1,6 +1,6 @@
 import { Mark } from "@/components/Mark";
 import { getUser } from "@/lib/auth";
-import { listPublishedPosts } from "@/lib/blog";
+import { blogDateTime, formatBlogDate, listPublishedPosts } from "@/lib/blog";
 import { mediaForPost } from "@/lib/blog-media";
 import { pageMeta } from "@/lib/seo";
 
@@ -35,7 +35,7 @@ export default async function BlogIndexPage() {
 
       <section className="legal blog-index">
         {posts.length === 0 ? (
-          <p className="note">No published posts yet. Drafts are emailed for approval before they go live.</p>
+          <p className="note">No published posts yet. The morning cron publishes the next one automatically.</p>
         ) : (
           <ul className="blog-list">
             {posts.map((post) => {
@@ -44,6 +44,9 @@ export default async function BlogIndexPage() {
                 <li key={post.id}>
                   <a href={`/blog/${post.slug}`} className="blog-card-link">
                     <img src={media.image} alt={media.imageAlt} width={640} height={360} />
+                    <time className="blog-date" dateTime={blogDateTime(post)}>
+                      {formatBlogDate(post)}
+                    </time>
                     <strong>{post.title}</strong>
                     <span>{post.summary}</span>
                     <span className="blog-tags">

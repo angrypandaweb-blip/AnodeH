@@ -24,6 +24,8 @@ import {
   approveUrl,
   blogApprovalEmail,
   draftApprovalLetter,
+  blogDateTime,
+  formatBlogDate,
   publishedLiveLetter,
   rejectUrl,
   signBlogAction,
@@ -157,6 +159,25 @@ assert.match(live.text, /blog post is live/);
 assert.doesNotMatch(live.text, /Approve and publish/);
 assert.match(live.html, /Open the live post/);
 assert.match(live.url, new RegExp(`/blog/${slugForDay(dayKey, topic)}$`));
+
+assert.equal(formatBlogDate({ published_at: 0, day_key: "2026-12-04" }), "4 December 2026");
+assert.equal(blogDateTime({ published_at: 0, day_key: "2026-12-04" }), "2026-12-04");
+assert.equal(
+  formatBlogDate({ published_at: Date.parse("2026-12-04T06:00:00Z") / 1000, day_key: "2026-12-04" }),
+  "4 December 2026",
+);
+assert.equal(
+  blogDateTime({ published_at: Date.parse("2026-12-04T06:00:00Z") / 1000, day_key: "2026-12-05" }),
+  "2026-12-04",
+);
+assert.equal(
+  formatBlogDate({ published_at: Date.parse("2026-12-04T06:00:00Z") / 1000, day_key: "2026-12-05" }),
+  "4 December 2026",
+);
+const blogIndex = readFileSync("src/app/blog/page.tsx", "utf8");
+assert.match(blogIndex, /formatBlogDate/);
+assert.match(blogIndex, /blogDateTime/);
+assert.match(blogIndex, /blog-date/);
 
 const share = readFileSync("src/components/BlogShare.tsx", "utf8");
 assert.match(share, /facebook\.com\/sharer\/sharer\.php/);
