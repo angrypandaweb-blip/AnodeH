@@ -15,7 +15,10 @@ export async function GET(request: Request) {
     const allowed = new Set([...OWNER_INBOXES, blogApprovalEmail().toLowerCase()]);
     const to = requested && allowed.has(requested) ? requested : blogApprovalEmail();
     const result = await prepareExtraBlogDrafts(1, Date.now(), { to });
-    const ok = result.emailed > 0 || result.results.some((row) => row.reason === "already_emailed");
+    const ok =
+      (result.published || 0) > 0 ||
+      result.emailed > 0 ||
+      result.results.some((row) => row.reason === "already_published" || row.reason === "published");
     return Response.json(result, { status: ok ? 200 : 503 });
   }
   const result =
