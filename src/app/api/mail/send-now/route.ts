@@ -1,4 +1,4 @@
-import { blogApprovalEmail, prepareExtraBlogDrafts } from "@/lib/blog";
+import { blogApprovalEmail, notifyLatestPublishedBlog, prepareExtraBlogDrafts } from "@/lib/blog";
 import { SUPPORT_EMAIL, resendDailyReport, sendSpamAlertSample } from "@/lib/email-reports";
 
 export const dynamic = "force-dynamic";
@@ -24,11 +24,16 @@ export async function GET(request: Request) {
     const requested = (url.searchParams.get("to") || "").trim().toLowerCase();
     const allowed = new Set([...OWNER_INBOXES, blogApprovalEmail().toLowerCase()]);
     const to = requested && allowed.has(requested) ? requested : blogApprovalEmail();
+    // notify=1 emails the newest live post; otherwise create/publish the next draft.
+    if (url.searchParams.get("notify") === "1") {
+      const result = await notifyLatestPublishedBlog({ to });
+      return Response.json(result, { status: result.ok ? 200 : 503 });
+    }
     const result = await prepareExtraBlogDrafts(1, Date.now(), { to });
     const ok =
       (result.published || 0) > 0 ||
       result.emailed > 0 ||
-      result.results.some((row) => row.reason === "already_published" || row.reason === "published");
+      result.results.some((row) => row.reason === "already_published" || row.reason === "published" || row.reason === "notified");
     return Response.json(result, { status: ok ? 200 : 503 });
   }
   const result =

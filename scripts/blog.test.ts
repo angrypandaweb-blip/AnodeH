@@ -194,6 +194,8 @@ const sendNow = readFileSync("src/app/api/mail/send-now/route.ts", "utf8");
 assert.match(sendNow, /CRON_SECRET/);
 assert.match(sendNow, /Unauthorized/);
 assert.match(sendNow, /Bearer \$\{secret\}/);
+assert.match(sendNow, /notifyLatestPublishedBlog/);
+assert.match(readFileSync("src/lib/blog.ts", "utf8"), /forceNotify/);
 
 console.log("blog tests passed");
 
