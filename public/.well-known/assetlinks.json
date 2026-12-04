@@ -4,7 +4,9 @@
     "target": {
       "namespace": "android_app",
       "package_name": "za.co.anodeh.app",
-      "sha256_cert_fingerprints": []
+      "sha256_cert_fingerprints": [
+        "7D:7C:48:44:6A:08:72:CA:62:EB:02:30:2B:1B:5D:77:44:9D:90:51:BF:E3:F6:8C:B4:3F:64:70:B7:9C:BB:A0"
+      ]
     }
   }
 ]
