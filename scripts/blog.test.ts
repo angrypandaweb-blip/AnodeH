@@ -24,6 +24,7 @@ import {
   approveUrl,
   blogApprovalEmail,
   draftApprovalLetter,
+  publishedLiveLetter,
   rejectUrl,
   signBlogAction,
   verifyBlogActionToken,
@@ -132,6 +133,31 @@ assert.match(letter.html, /WhatsApp Status pack/);
 assert.equal(letter.to, "owner@anodeh.com");
 assert.ok(letter.whatsappStatus?.caption.includes(topic.title));
 
+const live = publishedLiveLetter({
+  id: "blog_abc",
+  day_key: dayKey,
+  slug: slugForDay(dayKey, topic),
+  topic_id: topic.id,
+  title: topic.title,
+  description: topic.description,
+  summary: topic.summary,
+  body_html: html,
+  body_text: text,
+  status: "published",
+  created_at: 1,
+  emailed_at: 0,
+  published_at: 1,
+  rejected_at: 0,
+  facebook_post_id: "",
+  facebook_error: "",
+  source_url: "",
+});
+assert.match(live.subject, /AnodeH blog is live/);
+assert.match(live.text, /blog post is live/);
+assert.doesNotMatch(live.text, /Approve and publish/);
+assert.match(live.html, /Open the live post/);
+assert.match(live.url, new RegExp(`/blog/${slugForDay(dayKey, topic)}$`));
+
 const share = readFileSync("src/components/BlogShare.tsx", "utf8");
 assert.match(share, /facebook\.com\/sharer\/sharer\.php/);
 assert.match(share, /Copy link/);
@@ -140,6 +166,13 @@ assert.match(share, /WhatsApp/);
 const publish = readFileSync("src/lib/blog.ts", "utf8");
 assert.doesNotMatch(publish, /postToFacebookPage/);
 assert.match(publish, /findRelevantBlogNews/);
+assert.match(publish, /Create today's draft \(if missing\), publish it/);
+assert.match(readFileSync("src/app/api/cron/daily/route.ts", "utf8"), /prepareDailyBlogDraft/);
+
+const sendNow = readFileSync("src/app/api/mail/send-now/route.ts", "utf8");
+assert.match(sendNow, /CRON_SECRET/);
+assert.match(sendNow, /Unauthorized/);
+assert.match(sendNow, /Bearer \$\{secret\}/);
 
 console.log("blog tests passed");
 

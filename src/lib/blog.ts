@@ -356,6 +356,42 @@ ${reject ? `<p><a href="${escapeHtml(reject)}">Reject this draft</a></p>` : ""}
   return { subject, text, html, to: blogApprovalEmail(), whatsappStatus: status.pack };
 }
 
+/** Notice sent after cron auto-publishes a post. */
+export function publishedLiveLetter(post: BlogPost) {
+  const url = `${SITE}/blog/${post.slug}`;
+  const media = mediaForTopic(post.topic_id);
+  const status = whatsappStatusEmailBlock(post);
+  const subject = `AnodeH blog is live: ${post.title}`;
+  const bodyHtml = post.body_html.replaceAll('src="/blog/', `src="${SITE}/blog/`);
+  const text = [
+    "Today’s AnodeH blog post is live.",
+    "",
+    `Title: ${post.title}`,
+    `Day: ${post.day_key}`,
+    `URL: ${url}`,
+    `Tags: ${media.tags.join(" ")}`,
+    "",
+    post.body_text,
+    "",
+    status.text,
+    "",
+    "AnodeH",
+  ].join("\n");
+
+  const html = `<p>Today’s AnodeH blog post is live.</p>
+<p><strong>${escapeHtml(post.title)}</strong><br>
+Day: ${escapeHtml(post.day_key)} · <a href="${escapeHtml(url)}">${escapeHtml(url)}</a><br>
+Tags: ${escapeHtml(media.tags.join(" "))}</p>
+<hr />
+${bodyHtml}
+<hr />
+${status.html}
+<p><a href="${escapeHtml(url)}">Open the live post</a></p>
+<p>AnodeH</p>`;
+
+  return { subject, text, html, to: blogApprovalEmail(), whatsappStatus: status.pack, url };
+}
+
 async function usedTopicIds() {
   const rows = await queryAll<{ topic_id: string }>(await getDb(), "SELECT topic_id FROM blog_posts");
   return new Set(rows.map((row) => row.topic_id));
@@ -369,28 +405,94 @@ function pickUnusedTopic(used: Set<string>, seed: number): BlogTopic {
   return pickTopicForDay(dayKeyOffset(seed));
 }
 
-async function emailDraft(post: BlogPost, toOverride?: string) {
+async function emailPublishedNotice(post: BlogPost, toOverride?: string) {
   if (!mailConfigured()) {
     return { ok: false as const, error: "Add RESEND_API_KEY and MAIL_FROM, then redeploy.", reason: "mail_not_configured" as const };
   }
-  if (!approvalSecret()) {
-    return {
-      ok: false as const,
-      error: "Add CRON_SECRET or BLOG_APPROVAL_SECRET, then redeploy.",
-      reason: "approval_secret_missing" as const,
-    };
-  }
-  const letter = draftApprovalLetter(post);
+  const letter = publishedLiveLetter(post);
   const to =
     toOverride && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(toOverride) ? toOverride.trim() : letter.to;
   const sent = await sendMail(to, letter.subject, letter.text, letter.html);
   if (!sent.ok) return { ok: false as const, error: sent.error, reason: "mail_failed" as const, to };
   const emailedAt = Math.floor(Date.now() / 1000);
   await execute(await getDb(), "UPDATE blog_posts SET emailed_at = ? WHERE id = ?", [emailedAt, post.id]);
-  return { ok: true as const, emailedAt, to, reason: "emailed" as const };
+  return { ok: true as const, emailedAt, to, reason: "emailed" as const, url: letter.url };
 }
 
-/** Create N extra drafts on upcoming day keys and email each for approval. */
+async function createAndPublishDraft(
+  post: BlogPost,
+  opts?: { to?: string; notify?: boolean },
+): Promise<{
+  ok: boolean;
+  published: boolean;
+  emailed: boolean;
+  reason: string;
+  to?: string;
+  error?: string;
+  url?: string;
+  post: BlogPost;
+}> {
+  const published = await publishBlogPost(post.id);
+  if (!published.ok) {
+    return {
+      ok: false,
+      published: false,
+      emailed: false,
+      reason: "publish_failed",
+      error: published.error,
+      post,
+    };
+  }
+
+  const live = published.post;
+  if (opts?.notify === false) {
+    return {
+      ok: true,
+      published: true,
+      emailed: false,
+      reason: published.already ? "already_published" : "published",
+      url: published.url,
+      post: live,
+    };
+  }
+
+  if (live.emailed_at > 0 && published.already) {
+    return {
+      ok: true,
+      published: true,
+      emailed: false,
+      reason: "already_published",
+      url: published.url,
+      post: live,
+    };
+  }
+
+  const mailed = await emailPublishedNotice(live, opts?.to);
+  if (!mailed.ok) {
+    return {
+      ok: true,
+      published: true,
+      emailed: false,
+      reason: "published_mail_failed",
+      error: mailed.error,
+      to: "to" in mailed ? mailed.to : undefined,
+      url: published.url,
+      post: live,
+    };
+  }
+
+  return {
+    ok: true,
+    published: true,
+    emailed: true,
+    reason: published.already ? "already_published" : "published",
+    to: mailed.to,
+    url: published.url,
+    post: { ...live, emailed_at: mailed.emailedAt },
+  };
+}
+
+/** Create N extra posts on upcoming day keys, publish each, and email a live notice. */
 export async function prepareExtraBlogDrafts(count: number, now = Date.now(), opts?: { to?: string }) {
   const safeCount = Math.max(0, Math.min(14, Math.floor(count)));
   const used = await usedTopicIds();
@@ -398,11 +500,13 @@ export async function prepareExtraBlogDrafts(count: number, now = Date.now(), op
   const results: Array<{
     dayKey: string;
     emailed: boolean;
+    published?: boolean;
     reason: string;
     to?: string;
     error?: string;
     title?: string;
     slug?: string;
+    url?: string;
   }> = [];
 
   const batchImages = new Set<string>();
@@ -414,26 +518,29 @@ export async function prepareExtraBlogDrafts(count: number, now = Date.now(), op
     if (existing) {
       const existingImage = extractHeroImage(existing.body_html);
       if (existingImage) batchImages.add(existingImage);
-      if (existing.status === "draft" && existing.emailed_at === 0) {
-        const mailed = await emailDraft(existing, opts?.to);
+      if (existing.status === "draft") {
+        const outcome = await createAndPublishDraft(existing, { to: opts?.to });
         results.push({
           dayKey,
-          emailed: mailed.ok,
-          reason: mailed.reason,
-          to: "to" in mailed ? mailed.to : undefined,
-          error: mailed.ok ? undefined : mailed.error,
-          title: existing.title,
-          slug: existing.slug,
+          emailed: outcome.emailed,
+          published: outcome.published,
+          reason: outcome.reason,
+          to: outcome.to,
+          error: outcome.error,
+          title: outcome.post.title,
+          slug: outcome.post.slug,
+          url: outcome.url,
         });
-        if (mailed.ok) {
-          created.push({ ...existing, emailed_at: mailed.emailedAt });
+        if (outcome.published) {
+          created.push(outcome.post);
           made += 1;
         }
       } else {
         results.push({
           dayKey,
           emailed: false,
-          reason: existing.status === "published" ? "already_published" : existing.emailed_at ? "already_emailed" : "exists",
+          published: existing.status === "published",
+          reason: existing.status === "published" ? "already_published" : "exists",
           title: existing.title,
           slug: existing.slug,
         });
@@ -448,24 +555,27 @@ export async function prepareExtraBlogDrafts(count: number, now = Date.now(), op
     const draftImage = extractHeroImage(draft.body_html);
     if (draftImage) batchImages.add(draftImage);
     await insertDraft(draft);
-    const mailed = await emailDraft(draft, opts?.to);
+    const outcome = await createAndPublishDraft(draft, { to: opts?.to });
     results.push({
       dayKey,
-      emailed: mailed.ok,
-      reason: mailed.reason,
-      to: "to" in mailed ? mailed.to : undefined,
-      error: mailed.ok ? undefined : mailed.error,
-      title: draft.title,
-      slug: draft.slug,
+      emailed: outcome.emailed,
+      published: outcome.published,
+      reason: outcome.reason,
+      to: outcome.to,
+      error: outcome.error,
+      title: outcome.post.title,
+      slug: outcome.post.slug,
+      url: outcome.url,
     });
-    if (mailed.ok) created.push({ ...draft, emailed_at: mailed.emailedAt });
+    if (outcome.published) created.push(outcome.post);
     made += 1;
   }
 
   return {
     ok: created.length === safeCount,
     count: safeCount,
-    emailed: created.length,
+    emailed: created.filter((row) => row.emailed_at > 0).length,
+    published: created.length,
     results,
   };
 }
@@ -475,15 +585,30 @@ function dayIndexSafe(dayKey: string) {
   return Math.floor(Date.UTC(year!, month! - 1, day!) / 86_400_000);
 }
 
-/** Create today's draft (if missing) and email it for approval. Does not publish. */
+/** Create today's draft (if missing), publish it, and email a live notice. */
 export async function prepareDailyBlogDraft(now = Date.now(), opts?: { forceResend?: boolean }) {
   const dayKey = dayKeyFromMs(now, BLOG_TZ);
   const existing = await getPostForDay(dayKey);
-  if (existing?.status === "published") {
-    return { ok: true as const, dayKey, post: existing, emailed: false, reason: "already_published" as const };
+  if (existing?.status === "published" && !opts?.forceResend) {
+    return {
+      ok: true as const,
+      dayKey,
+      post: existing,
+      emailed: false,
+      published: true as const,
+      reason: "already_published" as const,
+      url: `${SITE}/blog/${existing.slug}`,
+    };
   }
   if (existing?.status === "rejected") {
-    return { ok: true as const, dayKey, post: existing, emailed: false, reason: "already_rejected" as const };
+    return {
+      ok: true as const,
+      dayKey,
+      post: existing,
+      emailed: false,
+      published: false as const,
+      reason: "already_rejected" as const,
+    };
   }
 
   let post = existing;
@@ -491,34 +616,23 @@ export async function prepareDailyBlogDraft(now = Date.now(), opts?: { forceRese
     const draft = await composeDailyDraft(dayKey);
     await insertDraft(draft);
     post = draft;
-  } else if (opts?.forceResend) {
+  } else if (opts?.forceResend && post.status === "draft") {
     const refreshed = await composeDailyDraft(dayKey, post.id);
     await refreshDraft(post.id, refreshed);
     post = { ...refreshed, id: post.id, emailed_at: 0 };
   }
 
-  if (post.emailed_at > 0 && !opts?.forceResend) {
-    return { ok: true as const, dayKey, post, emailed: false, reason: "already_emailed" as const };
-  }
-
-  const mailed = await emailDraft(post);
-  if (!mailed.ok) {
-    return {
-      ok: false as const,
-      dayKey,
-      post,
-      emailed: false,
-      reason: mailed.reason,
-      error: mailed.error,
-    };
-  }
+  const outcome = await createAndPublishDraft(post);
   return {
-    ok: true as const,
+    ok: outcome.ok,
     dayKey,
-    post: { ...post, emailed_at: mailed.emailedAt },
-    emailed: true,
-    reason: "emailed" as const,
-    to: mailed.to,
+    post: outcome.post,
+    emailed: outcome.emailed,
+    published: outcome.published,
+    reason: outcome.reason,
+    to: outcome.to,
+    error: outcome.error,
+    url: outcome.url,
   };
 }
 

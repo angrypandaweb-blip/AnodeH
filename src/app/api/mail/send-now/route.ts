@@ -7,7 +7,17 @@ const OWNER_INBOXES = new Set(
   ["angrypandaweb@gmail.com", SUPPORT_EMAIL, "info@haggies.co.za"].map((email) => email.toLowerCase()),
 );
 
+function authorized(request: Request) {
+  const secret = process.env.CRON_SECRET || "";
+  const header = request.headers.get("authorization") || "";
+  return Boolean(secret) && header === `Bearer ${secret}`;
+}
+
 export async function GET(request: Request) {
+  if (!authorized(request)) {
+    return Response.json({ error: "Unauthorized." }, { status: 401 });
+  }
+
   const url = new URL(request.url);
   const kind = url.searchParams.get("kind") || "daily";
   if (kind === "blog") {
@@ -15,7 +25,10 @@ export async function GET(request: Request) {
     const allowed = new Set([...OWNER_INBOXES, blogApprovalEmail().toLowerCase()]);
     const to = requested && allowed.has(requested) ? requested : blogApprovalEmail();
     const result = await prepareExtraBlogDrafts(1, Date.now(), { to });
-    const ok = result.emailed > 0 || result.results.some((row) => row.reason === "already_emailed");
+    const ok =
+      (result.published || 0) > 0 ||
+      result.emailed > 0 ||
+      result.results.some((row) => row.reason === "already_published" || row.reason === "published");
     return Response.json(result, { status: ok ? 200 : 503 });
   }
   const result =
