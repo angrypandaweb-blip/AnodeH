@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { BlogShare } from "@/components/BlogShare";
 import { Mark } from "@/components/Mark";
 import { getUser } from "@/lib/auth";
-import { getBlogPostBySlug } from "@/lib/blog";
+import { formatBlogDate, getBlogPostBySlug } from "@/lib/blog";
 import { mediaForPost } from "@/lib/blog-media";
 import { whatsappChatShareUrl } from "@/lib/blog-whatsapp";
 import { SITE } from "@/lib/seo";
@@ -50,13 +50,11 @@ export default async function BlogPostPage({
   if (!post || post.status !== "published") notFound();
 
   const media = mediaForPost(post);
-  const published = post.published_at
-    ? new Intl.DateTimeFormat("en-GB", {
-        day: "numeric",
-        month: "long",
-        year: "numeric",
-      }).format(new Date(post.published_at * 1000))
-    : post.day_key;
+  const published = formatBlogDate(post);
+  const publishedIso =
+    post.published_at > 0
+      ? new Date(post.published_at * 1000).toISOString()
+      : `${post.day_key}T05:00:00.000Z`;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -65,7 +63,7 @@ export default async function BlogPostPage({
     description: post.description,
     image: `${SITE}${media.image}`,
     keywords: media.tags.map((tag) => tag.replace(/^#/, "")).join(", "),
-    datePublished: new Date(post.published_at * 1000).toISOString(),
+    datePublished: publishedIso,
     author: { "@type": "Organization", name: "AnodeH", url: SITE },
     publisher: { "@type": "Organization", name: "AnodeH", url: SITE },
     mainEntityOfPage: `${SITE}/blog/${post.slug}`,
@@ -89,7 +87,7 @@ export default async function BlogPostPage({
 
       <article className="legal blog-post">
         <p className="kicker">
-          <a href="/blog">Blog</a> · {published}
+          <a href="/blog">Blog</a> · <time dateTime={post.day_key}>{published}</time>
         </p>
         <h1>{post.title}</h1>
         <p className="lede" style={{ marginLeft: 0 }}>{post.summary}</p>

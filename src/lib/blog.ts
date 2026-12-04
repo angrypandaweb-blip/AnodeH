@@ -108,6 +108,26 @@ export function rejectUrl(postId: string) {
   return token ? `${SITE}/api/blog/decide?t=${encodeURIComponent(token)}` : "";
 }
 
+/** Visible publish date for blog cards and post pages (Africa/Johannesburg). */
+export function formatBlogDate(post: Pick<BlogPost, "published_at" | "day_key">) {
+  if (post.published_at > 0) {
+    return new Intl.DateTimeFormat("en-GB", {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+      timeZone: BLOG_TZ,
+    }).format(new Date(post.published_at * 1000));
+  }
+  const [year, month, day] = post.day_key.split("-").map(Number);
+  if (!year || !month || !day) return post.day_key;
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: BLOG_TZ,
+  }).format(new Date(Date.UTC(year, month - 1, day, 12)));
+}
+
 export async function getBlogPostBySlug(slug: string) {
   return queryOne<BlogPost>(await getDb(), "SELECT * FROM blog_posts WHERE slug = ?", [slug]);
 }
