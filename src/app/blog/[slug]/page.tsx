@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { BlogShare } from "@/components/BlogShare";
 import { Mark } from "@/components/Mark";
 import { getUser } from "@/lib/auth";
-import { formatBlogDate, getBlogPostBySlug } from "@/lib/blog";
+import { blogDateTime, formatBlogDate, getBlogPostBySlug } from "@/lib/blog";
 import { mediaForPost } from "@/lib/blog-media";
 import { whatsappChatShareUrl } from "@/lib/blog-whatsapp";
 import { SITE } from "@/lib/seo";
@@ -87,7 +87,7 @@ export default async function BlogPostPage({
 
       <article className="legal blog-post">
         <p className="kicker">
-          <a href="/blog">Blog</a> · <time dateTime={post.day_key}>{published}</time>
+          <a href="/blog">Blog</a> · <time dateTime={blogDateTime(post)}>{published}</time>
         </p>
         <h1>{post.title}</h1>
         <p className="lede" style={{ marginLeft: 0 }}>{post.summary}</p>

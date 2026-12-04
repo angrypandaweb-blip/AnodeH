@@ -108,18 +108,29 @@ export function rejectUrl(postId: string) {
   return token ? `${SITE}/api/blog/decide?t=${encodeURIComponent(token)}` : "";
 }
 
-/** Visible publish date for blog cards and post pages (Africa/Johannesburg). */
-export function formatBlogDate(post: Pick<BlogPost, "published_at" | "day_key">) {
+function blogCalendarDay(post: Pick<BlogPost, "published_at" | "day_key">) {
   if (post.published_at > 0) {
-    return new Intl.DateTimeFormat("en-GB", {
-      day: "numeric",
-      month: "long",
-      year: "numeric",
+    // en-CA yields YYYY-MM-DD in the chosen zone.
+    return new Intl.DateTimeFormat("en-CA", {
       timeZone: BLOG_TZ,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
     }).format(new Date(post.published_at * 1000));
   }
-  const [year, month, day] = post.day_key.split("-").map(Number);
-  if (!year || !month || !day) return post.day_key;
+  return post.day_key;
+}
+
+/** Machine-readable date for <time dateTime>, matching formatBlogDate's calendar day. */
+export function blogDateTime(post: Pick<BlogPost, "published_at" | "day_key">) {
+  return blogCalendarDay(post);
+}
+
+/** Visible publish date for blog cards and post pages (Africa/Johannesburg). */
+export function formatBlogDate(post: Pick<BlogPost, "published_at" | "day_key">) {
+  const dayKey = blogCalendarDay(post);
+  const [year, month, day] = dayKey.split("-").map(Number);
+  if (!year || !month || !day) return dayKey;
   return new Intl.DateTimeFormat("en-GB", {
     day: "numeric",
     month: "long",
