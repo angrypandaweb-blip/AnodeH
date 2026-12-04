@@ -169,5 +169,10 @@ assert.match(publish, /findRelevantBlogNews/);
 assert.match(publish, /Create today's draft \(if missing\), publish it/);
 assert.match(readFileSync("src/app/api/cron/daily/route.ts", "utf8"), /prepareDailyBlogDraft/);
 
+const sendNow = readFileSync("src/app/api/mail/send-now/route.ts", "utf8");
+assert.match(sendNow, /CRON_SECRET/);
+assert.match(sendNow, /Unauthorized/);
+assert.match(sendNow, /Bearer \$\{secret\}/);
+
 console.log("blog tests passed");
 
