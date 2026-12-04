@@ -79,7 +79,8 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     path === "/terms" ||
     path === "/support" ||
     path === "/blog" ||
-    path.startsWith("/blog/");
+    path.startsWith("/blog/") ||
+    path.startsWith("/.well-known");
   if (bare) {
     const [visit, guest] = await Promise.all([visitorPlace(), getUser()]);
     const country = guest ? placeFor(guest.country || "", guest.email).country : visit.country;
