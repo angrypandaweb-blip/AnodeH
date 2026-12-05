@@ -452,7 +452,7 @@ async function emailPublishedNotice(post: BlogPost, toOverride?: string) {
 
 async function createAndPublishDraft(
   post: BlogPost,
-  opts?: { to?: string; notify?: boolean },
+  opts?: { to?: string; notify?: boolean; forceNotify?: boolean },
 ): Promise<{
   ok: boolean;
   published: boolean;
@@ -487,7 +487,7 @@ async function createAndPublishDraft(
     };
   }
 
-  if (live.emailed_at > 0 && published.already) {
+  if (live.emailed_at > 0 && published.already && !opts?.forceNotify) {
     return {
       ok: true,
       published: true,
@@ -516,7 +516,7 @@ async function createAndPublishDraft(
     ok: true,
     published: true,
     emailed: true,
-    reason: published.already ? "already_published" : "published",
+    reason: published.already ? "notified" : "published",
     to: mailed.to,
     url: published.url,
     post: { ...live, emailed_at: mailed.emailedAt },
@@ -653,7 +653,7 @@ export async function prepareDailyBlogDraft(now = Date.now(), opts?: { forceRese
     post = { ...refreshed, id: post.id, emailed_at: 0 };
   }
 
-  const outcome = await createAndPublishDraft(post);
+  const outcome = await createAndPublishDraft(post, { forceNotify: Boolean(opts?.forceResend) });
   return {
     ok: outcome.ok,
     dayKey,
@@ -664,6 +664,34 @@ export async function prepareDailyBlogDraft(now = Date.now(), opts?: { forceRese
     to: outcome.to,
     error: outcome.error,
     url: outcome.url,
+  };
+}
+
+/** Email a live notice for the newest published post (used for manual “send now”). */
+export async function notifyLatestPublishedBlog(opts?: { to?: string }) {
+  const [post] = await listPublishedPosts(1);
+  if (!post) {
+    return { ok: false as const, emailed: false, reason: "no_published_posts" as const };
+  }
+  const mailed = await emailPublishedNotice(post, opts?.to);
+  if (!mailed.ok) {
+    return {
+      ok: false as const,
+      emailed: false,
+      reason: mailed.reason,
+      error: mailed.error,
+      to: "to" in mailed ? mailed.to : undefined,
+      post,
+      url: `${SITE}/blog/${post.slug}`,
+    };
+  }
+  return {
+    ok: true as const,
+    emailed: true,
+    reason: "emailed" as const,
+    to: mailed.to,
+    post: { ...post, emailed_at: mailed.emailedAt },
+    url: mailed.url,
   };
 }
 
