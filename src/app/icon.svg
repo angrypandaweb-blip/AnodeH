@@ -1,13 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
-  <rect x="0.5" y="0.5" width="23" height="23" rx="6" fill="#0a0c10" />
-  <path
-    d="M12 3.2 18.4 6v5.2c0 4.1-2.9 7.1-6.4 8.4C8.5 18.3 5.6 15.3 5.6 11.2V6L12 3.2Z"
-    fill="#5585ef"
-  />
-  <path
-    d="M12 4.1 17.4 6.5v4.7c0 3.6-2.5 6.2-5.4 7.3-2.9-1.1-5.4-3.7-5.4-7.3V6.5L12 4.1Z"
-    fill="#2563eb"
-  />
-  <path d="M8.7 11.7 10.7 13.7" stroke="#ff6a00" stroke-width="2.4" stroke-linecap="round" />
-  <path d="M10.7 13.7 15.4 8.8" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" />
+  <!-- Dark plate -->
+  <rect x="0.5" y="0.5" width="23" height="23" rx="6" fill="#0a0c10"/>
+  <!-- Soft teal glow under mark -->
+  <circle cx="12" cy="12.2" r="7.2" fill="#0f766e" opacity="0.18"/>
+  <!-- Circuit traces forming stylized A -->
+  <!-- Left leg -->
+  <path d="M12 4.6 L6.4 18.1" stroke="#2dd4bf" stroke-width="1.55" stroke-linecap="round"/>
+  <!-- Right leg -->
+  <path d="M12 4.6 L17.6 18.1" stroke="#2dd4bf" stroke-width="1.55" stroke-linecap="round"/>
+  <!-- Crossbar -->
+  <path d="M8.55 13.15 H15.45" stroke="#2dd4bf" stroke-width="1.45" stroke-linecap="round"/>
+  <!-- Side circuit stubs -->
+  <path d="M8.55 13.15 L6.9 13.15" stroke="#14b8a6" stroke-width="1.15" stroke-linecap="round"/>
+  <path d="M15.45 13.15 L17.1 13.15" stroke="#14b8a6" stroke-width="1.15" stroke-linecap="round"/>
+  <path d="M6.9 13.15 L6.9 11.55" stroke="#14b8a6" stroke-width="1.15" stroke-linecap="round"/>
+  <path d="M17.1 13.15 L17.1 14.75" stroke="#14b8a6" stroke-width="1.15" stroke-linecap="round"/>
+  <!-- Nodes -->
+  <circle cx="12" cy="4.6" r="1.55" fill="#ffb547"/>
+  <circle cx="12" cy="4.6" r="0.55" fill="#0a0c10"/>
+  <circle cx="8.55" cy="13.15" r="1.15" fill="#5eead4"/>
+  <circle cx="15.45" cy="13.15" r="1.15" fill="#5eead4"/>
+  <circle cx="6.4" cy="18.1" r="1.05" fill="#2dd4bf"/>
+  <circle cx="17.6" cy="18.1" r="1.05" fill="#2dd4bf"/>
+  <circle cx="6.9" cy="11.55" r="0.7" fill="#ffb547"/>
+  <circle cx="17.1" cy="14.75" r="0.7" fill="#ffb547"/>
 </svg>
