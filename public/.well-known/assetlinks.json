@@ -1,11 +1,14 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
-      "package_name": "za.co.anodeh.app",
+      "package_name": "com.anodeh.fraudblocker",
       "sha256_cert_fingerprints": [
-        "7D:7C:48:44:6A:08:72:CA:62:EB:02:30:2B:1B:5D:77:44:9D:90:51:BF:E3:F6:8C:B4:3F:64:70:B7:9C:BB:A0"
+        "7D:7C:48:44:6A:08:72:CA:62:EB:02:30:2B:1B:5D:77:44:9D:90:51:BF:E3:F6:8C:B4:3F:64:70:B7:9C:BB:A0",
+        "98:D5:3F:0D:4D:37:17:C5:87:51:70:EE:1D:D3:5F:68:A6:F6:56:95:11:A8:52:39:03:F7:1A:D0:1A:E8:C6:8D"
       ]
     }
   }
