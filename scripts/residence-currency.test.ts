@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { formatStandardQuote, STANDARD_CENTS, STANDARD_ZAR } from "../src/lib/billing";
 import {
   convertUsdCents,
   countryFromEmail,
@@ -25,6 +26,10 @@ assert.equal(formatMoney(4180, "USD", 0), "$4,180");
 assert.equal(formatMoney(Math.round(642 * 18), "ZAR", 0).replace(/\u00a0|\u202f/g, " "), "R 11 556");
 assert.equal(rateOrFallback("ZAR", null), 18);
 assert.equal(rateOrFallback("USD", null), 1);
+assert.equal(STANDARD_ZAR, 650);
+assert.equal(STANDARD_CENTS, Math.round((650 / 18) * 100));
+assert.equal(formatStandardQuote("ZAR", 18).replace(/\u00a0|\u202f/g, " "), "R 650");
+assert.match(formatStandardQuote("USD", 1), /\$36\.11/);
 
 async function main() {
   const za = await reportCurrency("info@haggies.co.za", "");

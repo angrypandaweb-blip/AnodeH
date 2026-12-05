@@ -1,9 +1,5 @@
-import {
-  SITES_10_CENTS,
-  SITES_10_INTRO_CENTS,
-  SITES_20_CENTS,
-  SITES_20_INTRO_CENTS,
-} from "@/lib/site-plans";
+import { formatMoney } from "@/lib/residence-currency";
+import { STANDARD_CENTS, STANDARD_ZAR } from "@/lib/site-plans";
 
 export type AssistantLink = { label: string; href: string };
 
@@ -16,13 +12,7 @@ export type AssistantPrices = {
   currency: string;
   name: string;
   standard: string;
-  half10: string;
-  sites10: string;
-  half20: string;
-  sites20: string;
 };
-
-const STANDARD_CENTS = 6900;
 
 function dollars(cents: number) {
   const amount = cents / 100;
@@ -34,17 +24,14 @@ export function defaultAssistantPrices(): AssistantPrices {
     currency: "USD",
     name: "US dollars",
     standard: dollars(STANDARD_CENTS),
-    half10: dollars(SITES_10_INTRO_CENTS),
-    sites10: dollars(SITES_10_CENTS),
-    half20: dollars(SITES_20_INTRO_CENTS),
-    sites20: dollars(SITES_20_CENTS),
   };
 }
 
 function pricingAnswer(quote: AssistantPrices): AssistantAnswer {
   const local = quote.currency === "USD" ? "" : ` Amounts are shown in ${quote.name}.`;
+  const za = quote.currency === "ZAR" ? "" : ` South African accounts see ${formatMoney(STANDARD_ZAR, "ZAR", 0)}.`;
   return {
-    text: `One website is free for 7 days, then ${quote.standard} every 30 days. Ten websites are ${quote.half10} for the first 30 days, then ${quote.sites10}. Twenty websites are ${quote.half20} for the first 30 days, then ${quote.sites20}. PayPal starts the subscription and charges after the intro until you cancel.${local} PayPal collects the US dollar amount.`,
+    text: `One website is free for 7 days, then ${quote.standard} every 30 days. PayPal starts the subscription and charges after the trial until you cancel.${local}${za} PayPal collects the US dollar amount.`,
     links: [{ label: "Plans", href: "/billing" }],
   };
 }

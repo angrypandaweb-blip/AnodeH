@@ -5,21 +5,34 @@ import { sendPurchaseReceipt } from "@/lib/email-reports";
 import { convertUsdCents, formatMoney, reportCurrency } from "@/lib/residence-currency";
 import {
   type CheckoutChoice,
+  INTRO_CENTS,
+  LEGACY_INTRO_CENTS,
+  LEGACY_STANDARD_CENTS,
   SITES_10_CENTS,
   SITES_10_INTRO_CENTS,
   SITES_20_CENTS,
   SITES_20_INTRO_CENTS,
+  STANDARD_CENTS,
+  STANDARD_ZAR,
   sitesCovered,
   storedSites,
 } from "@/lib/site-plans";
 
-export { SITES_10_CENTS, SITES_10_INTRO_CENTS, SITES_20_CENTS, SITES_20_INTRO_CENTS } from "@/lib/site-plans";
+export {
+  INTRO_CENTS,
+  LEGACY_INTRO_CENTS,
+  LEGACY_STANDARD_CENTS,
+  SITES_10_CENTS,
+  SITES_10_INTRO_CENTS,
+  SITES_20_CENTS,
+  SITES_20_INTRO_CENTS,
+  STANDARD_CENTS,
+  STANDARD_ZAR,
+} from "@/lib/site-plans";
 
 export const PERIOD_DAYS = 30;
 export const TRIAL_DAYS = 7;
 export const YEAR_DAYS = 365;
-export const STANDARD_CENTS = 6900;
-export const INTRO_CENTS = 3450;
 export const TRIAL_CENTS = 0;
 export const ANNUAL_CENTS = 75900;
 
@@ -116,31 +129,24 @@ export async function getAccess(userId?: string): Promise<Access> {
 export type PlanQuote = {
   currency: string;
   name: string;
-  half: string;
   standard: string;
-  half10: string;
-  sites10: string;
-  half20: string;
-  sites20: string;
 };
+
+export function formatStandardQuote(currency: string, rate: number): string {
+  if (currency === "ZAR") return formatMoney(STANDARD_ZAR, "ZAR", 0);
+  return formatMoney(convertUsdCents(STANDARD_CENTS, rate), currency);
+}
 
 export async function quotesFor(email: string, country: string): Promise<PlanQuote> {
   const local = await reportCurrency(email, country);
-  const money = (cents: number) => formatMoney(convertUsdCents(cents, local.rate), local.currency);
   return {
     currency: local.currency,
     name: local.name,
-    half: money(INTRO_CENTS),
-    standard: money(STANDARD_CENTS),
-    half10: money(SITES_10_INTRO_CENTS),
-    sites10: money(SITES_10_CENTS),
-    half20: money(SITES_20_INTRO_CENTS),
-    sites20: money(SITES_20_CENTS),
+    standard: formatStandardQuote(local.currency, local.rate),
   };
 }
 
 export function planSummary(access: Access, quote?: PlanQuote) {
-  const half = quote?.half ?? dollars(INTRO_CENTS);
   const standard = quote?.standard ?? dollars(STANDARD_CENTS);
   if (access.lifetime) {
     return { title: "Lifetime", detail: "This account does not expire." };
@@ -315,7 +321,7 @@ export async function createPayPalCheckout(choice: CheckoutChoice) {
   }
 }
 
-async function startPayPalCheckout(choice: CheckoutChoice) {
+async function startPayPalCheckout(_choice: CheckoutChoice) {
   if (!paymentsConfigured()) {
     return { error: "Add PAYPAL_CLIENT_ID and PAYPAL_CLIENT_SECRET to .env.local, then restart the app." };
   }
@@ -326,9 +332,6 @@ async function startPayPalCheckout(choice: CheckoutChoice) {
   const origin = await siteOrigin();
   if (!origin) return { error: "Could not determine the site address for checkout." };
   const discounted = !access.introUsed;
-  if (choice === "sites10" || choice === "sites20") {
-    return createMonthlySubscription(token, choice, origin, discounted);
-  }
   return createMonthlySubscription(token, discounted ? "intro" : "month", origin, discounted);
 }
 
@@ -457,19 +460,19 @@ export function subscriptionCycles(options: {
   return [trial, regular];
 }
 
-export type PaypalPackageId = "month" | "sites10" | "sites20";
+export type PaypalPackageId = "month";
 
 /** Free $0 intro cycles must not require an immediate PayPal capture. */
 export function paypalPayeePreferred(introCents: number, discounted: boolean) {
   return discounted && introCents <= 0 ? "UNRESTRICTED" : "IMMEDIATE_PAYMENT_REQUIRED";
 }
 
-/** PayPal billing plan shapes for each AnodeH package (intro and full). */
+/** PayPal billing plan shape for the single 1-website package (intro and full). */
 export function paypalPackagePlans(discounted: boolean) {
   return {
     month: {
-      // v3 recreates the free-trial plan without a $0 pricing_scheme (PayPal approve UI).
-      keyName: discounted ? "trial7_v3" : "month",
+      // r650 recreates plans at the new STANDARD_CENTS amount (≈ R650 at ZAR fallback).
+      keyName: discounted ? "trial7_r650" : "month_r650",
       name: discounted ? "AnodeH 1 website - 7 day free trial" : "AnodeH monthly",
       sites: 1 as const,
       fullCents: STANDARD_CENTS,
@@ -479,34 +482,6 @@ export function paypalPackagePlans(discounted: boolean) {
         fullCents: STANDARD_CENTS,
         introCents: TRIAL_CENTS,
         introDays: TRIAL_DAYS,
-        discounted,
-      }),
-    },
-    sites10: {
-      keyName: discounted ? "sites10_half30" : "sites10_full",
-      name: "AnodeH 10 websites",
-      sites: 10 as const,
-      fullCents: SITES_10_CENTS,
-      introCents: SITES_10_INTRO_CENTS,
-      introDays: PERIOD_DAYS,
-      cycles: subscriptionCycles({
-        fullCents: SITES_10_CENTS,
-        introCents: SITES_10_INTRO_CENTS,
-        introDays: PERIOD_DAYS,
-        discounted,
-      }),
-    },
-    sites20: {
-      keyName: discounted ? "sites20_half30" : "sites20_full",
-      name: "AnodeH 20 websites",
-      sites: 20 as const,
-      fullCents: SITES_20_CENTS,
-      introCents: SITES_20_INTRO_CENTS,
-      introDays: PERIOD_DAYS,
-      cycles: subscriptionCycles({
-        fullCents: SITES_20_CENTS,
-        introCents: SITES_20_INTRO_CENTS,
-        introDays: PERIOD_DAYS,
         discounted,
       }),
     },
@@ -552,7 +527,7 @@ async function pricedPlanId(
 
 async function createMonthlySubscription(
   token: string,
-  plan: "intro" | "month" | "sites10" | "sites20",
+  plan: "intro" | "month",
   origin: string,
   discounted: boolean,
 ) {
@@ -562,8 +537,7 @@ async function createMonthlySubscription(
     if (state.active) return { error: "This account already renews automatically on PayPal." };
   }
 
-  const packageKey: PaypalPackageId = plan === "sites20" || plan === "sites10" ? plan : "month";
-  const pack = paypalPackagePlans(discounted)[packageKey];
+  const pack = paypalPackagePlans(discounted).month;
   const prepared = await pricedPlanId(
     token,
     pack.keyName,
@@ -672,6 +646,8 @@ async function applySubscription(
     paidCents === 0 ||
     paidCents === INTRO_CENTS ||
     paidCents === STANDARD_CENTS ||
+    paidCents === LEGACY_INTRO_CENTS ||
+    paidCents === LEGACY_STANDARD_CENTS ||
     paidCents === SITES_10_CENTS ||
     paidCents === SITES_10_INTRO_CENTS ||
     paidCents === SITES_20_CENTS ||
@@ -714,7 +690,11 @@ async function applySubscription(
     [paymentId, owner || "", paidCents, nowSec(), periodEnd],
   );
   if (!existingPayment && owner) {
-    const firstMonth = paidCents === INTRO_CENTS || paidCents === SITES_10_INTRO_CENTS || paidCents === SITES_20_INTRO_CENTS;
+    const firstMonth =
+      paidCents === INTRO_CENTS ||
+      paidCents === LEGACY_INTRO_CENTS ||
+      paidCents === SITES_10_INTRO_CENTS ||
+      paidCents === SITES_20_INTRO_CENTS;
     const label = firstMonth ? "First 30 days" : sites === 10 ? "10 websites" : sites === 20 ? "20 websites" : "30 days";
     await sendPurchaseReceipt({
       userId: owner,

@@ -19,7 +19,7 @@ Paste-ready RSAs per tier: see [`google-ads-COPY.md`](./google-ads-COPY.md).
 | **T2 — EU / EEA + CH** | DE, NL, Nordics, FR, ES, IT, etc. | One “EU English” Search campaign | Medium | Max conversions; keep Display off |
 | **T3 — Selective** | AE, HK, IN, BR, MX, KE, NG, BW, NA, JP, KR | Tiny Search tests only | Low | Maximize clicks first, then conversions |
 
-\*Set daily budget from what one subscriber is worth (e.g. ~$69/mo plan). Do not outspend LTV while learning.
+\*Set daily budget from what one subscriber is worth (e.g. ~R650/mo plan). Do not outspend LTV while learning.
 
 **Every campaign**
 

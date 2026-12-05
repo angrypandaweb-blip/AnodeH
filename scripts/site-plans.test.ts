@@ -21,8 +21,8 @@ assert.equal(sitesCovered("month", 3450), 1);
 assert.equal(storedSites("10"), 10);
 assert.equal(storedSites("20"), 20);
 assert.equal(storedSites("1"), 1);
-assert.equal(checkoutChoice("sites10"), "sites10");
-assert.equal(checkoutChoice("sites20"), "sites20");
+assert.equal(checkoutChoice("sites10"), "month");
+assert.equal(checkoutChoice("sites20"), "month");
 assert.equal(checkoutChoice("year"), "month");
 assert.equal(checkoutChoice("nope"), "month");
 

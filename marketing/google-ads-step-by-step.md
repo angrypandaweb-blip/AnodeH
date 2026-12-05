@@ -123,7 +123,7 @@ Create campaigns one at a time. Same recipe each time; only locations and copy c
 8. Location options → **Presence: People in or regularly in your targeted locations** (not “interested in”).
 9. Add the **hard excludes** from Phase 3.
 10. Languages: **English**.
-11. Budget: daily amount you can afford while learning (tie to ~$69 subscriber value).
+11. Budget: daily amount you can afford while learning (tie to ~R650 subscriber value).
 12. Bidding: **Maximize conversions** (no target CPA yet).
 13. Continue.
 

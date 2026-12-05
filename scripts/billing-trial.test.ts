@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import {
+  INTRO_CENTS,
   PERIOD_DAYS,
   STANDARD_CENTS,
   TRIAL_CENTS,
@@ -23,15 +24,15 @@ assert.equal(trial[0].frequency.interval_count, TRIAL_DAYS);
 assert.equal("pricing_scheme" in trial[0], false);
 assert.equal(trial[1].tenure_type, "REGULAR");
 assert.equal(trial[1].frequency.interval_count, PERIOD_DAYS);
-assert.equal(trial[1].pricing_scheme?.fixed_price.value, "69.00");
+assert.equal(trial[1].pricing_scheme?.fixed_price.value, (STANDARD_CENTS / 100).toFixed(2));
 
 const paidIntro = subscriptionCycles({
   fullCents: STANDARD_CENTS,
-  introCents: 3450,
+  introCents: INTRO_CENTS,
   introDays: PERIOD_DAYS,
   discounted: true,
 });
-assert.equal(paidIntro[0]?.pricing_scheme?.fixed_price.value, "34.50");
+assert.equal(paidIntro[0]?.pricing_scheme?.fixed_price.value, (INTRO_CENTS / 100).toFixed(2));
 
 const full = subscriptionCycles({
   fullCents: STANDARD_CENTS,

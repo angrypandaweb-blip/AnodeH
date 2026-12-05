@@ -19,10 +19,6 @@ const CAUGHT = [
 export default async function BlockedPage() {
   const quote = await quotesFor("", await visitorCountry());
   const standard = quote.standard;
-  const half10 = quote.half10;
-  const sites10 = quote.sites10;
-  const half20 = quote.half20;
-  const sites20 = quote.sites20;
   const local = quote.currency === "USD" ? "" : ` Prices are in ${quote.name}. PayPal collects US dollars.`;
 
   return (
@@ -86,28 +82,13 @@ export default async function BlockedPage() {
 
       <section className="band">
         <h2>Simple pricing</h2>
-        <p className="lede">One website starts with a 7-day free trial, then PayPal charges the regular price every 30 days until you cancel. Ten and twenty websites are half price for the first month.{local}</p>
-        <div className="plans">
+        <p className="lede">One website. Free for {TRIAL_DAYS} days, then {standard} every 30 days until you cancel.{local}</p>
+        <div className="plans plans-single">
           <article className="offer featured">
-            <span className="offer-tag">7-day free trial</span>
             <h3>1 website</h3>
-            <p className="offer-price">Free for {TRIAL_DAYS} days</p>
-            <p>Then {standard} every 30 days.</p>
-            <a className="btn" href="/register?plan=month">Start free trial</a>
-          </article>
-          <article className="offer">
-            <span className="offer-tag">50% off the first month</span>
-            <h3>10 websites</h3>
-            <p className="offer-price">{half10}</p>
-            <p>Then {sites10} every 30 days. The same tag goes on each website.</p>
-            <a className="btn" href="/register?plan=sites10">Create a 10-website account</a>
-          </article>
-          <article className="offer">
-            <span className="offer-tag">50% off the first month</span>
-            <h3>20 websites</h3>
-            <p className="offer-price">{half20}</p>
-            <p>Then {sites20} every 30 days. The same tag goes on each website.</p>
-            <a className="btn" href="/register?plan=sites20">Create a 20-website account</a>
+            <p className="offer-price">{standard}</p>
+            <p>Free for {TRIAL_DAYS} days, then {standard} every 30 days.</p>
+            <a className="btn" href="/register?plan=month">Subscribe</a>
           </article>
         </div>
       </section>

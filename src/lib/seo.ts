@@ -47,7 +47,7 @@ export const searchPages = [
     path: "/register",
     title: "Create an account",
     description:
-      "Create an AnodeH account for 1, 10, or 20 websites. One website has a 7-day free trial, then PayPal bills every 30 days.",
+      "Create an AnodeH account for 1 website. Free for 7 days, then R650 every 30 days for South Africa.",
   },
   {
     path: "/blog",
@@ -119,9 +119,9 @@ export function homeJsonLd() {
         publisher: { "@id": `${SITE}/#organization` },
         offers: {
           "@type": "Offer",
-          price: "69.00",
-          priceCurrency: "USD",
-          description: "One website. Free for 7 days, then $69 every 30 days.",
+          price: "650",
+          priceCurrency: "ZAR",
+          description: "One website. Free for 7 days, then R650 every 30 days.",
         },
       },
     ],

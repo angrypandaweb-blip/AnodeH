@@ -185,7 +185,7 @@ export const BLOG_TOPICS: BlogTopic[] = [
         heading: "Protecting the domains you chose",
         paragraphs: [
           "Save each domain you want covered. The tag on that site is what feeds scoring for that company’s clicks.",
-          "Plans cover 1, 10, or 20 websites. Multi-site accounts switch companies in Settings without mixing the wrong Ads ID.",
+          "The standard plan covers one website. Save the domain in Settings and paste the tag so scoring stays tied to that site.",
         ],
       },
     ],
@@ -456,23 +456,23 @@ export const BLOG_TOPICS: BlogTopic[] = [
   },
   {
     id: "multi-site-protection",
-    title: "Protecting 10 or 20 websites on one AnodeH account",
+    title: "Protecting one website on an AnodeH account",
     description:
-      "AnodeH plans cover 1, 10, or 20 websites. Each domain gets the site tag and its own Google Ads customer ID.",
+      "AnodeH’s plan covers one website. That domain gets the site tag and its own Google Ads customer ID.",
     summary:
-      "Agencies and multi-brand teams keep companies separate while sharing one login for click protection and spam scoring.",
+      "Each account protects one domain with click scoring, exclusions, and optional spam monitoring under one login.",
     sections: [
       {
-        heading: "What a company record holds",
+        heading: "What the account holds",
         paragraphs: [
-          "Each saved company has a domain and an Ads account number. Switching companies changes which results you see.",
-          "The same tag pattern goes on each website, with the account key from Settings.",
+          "Save the domain and Ads account number in Settings. The dashboard shows results for that website.",
+          "Paste the site tag on every page of that domain, just before the closing body tag.",
         ],
       },
       {
         heading: "Pricing shape",
         paragraphs: [
-          "One website has a 7-day free trial, then PayPal bills every 30 days. Ten and twenty website plans are half price for the first 30 days.",
+          "One website has a 7-day free trial, then PayPal bills every 30 days at the standard plan price (R650 for South Africa).",
           "Cancel anytime in PayPal. Protection stops when the paid period ends.",
         ],
       },
@@ -688,7 +688,7 @@ export const BLOG_TOPICS: BlogTopic[] = [
       {
         heading: "After the trial",
         paragraphs: [
-          "PayPal charges the plan every 30 days until you cancel. Ten and twenty website plans use a half-price first month instead of the 7-day trial.",
+          "PayPal charges the standard plan every 30 days until you cancel (R650 for South Africa).",
           "Protection continues for the paid period. Cancel in PayPal when you no longer need the account.",
         ],
       },

@@ -45,7 +45,7 @@ export async function POST(request: Request) {
       const quote = await quotesFor(owner.email, placeFor(owner.country || "", owner.email).country);
       return reply(
         {
-          error: `Plan unpaid. One website is free for 7 days, then ${quote.standard} every 30 days. Ten websites are ${quote.half10} first, then ${quote.sites10}. Twenty websites are ${quote.half20} first, then ${quote.sites20}.`,
+          error: `Plan unpaid. One website is free for 7 days, then ${quote.standard} every 30 days.`,
         },
         402,
       );

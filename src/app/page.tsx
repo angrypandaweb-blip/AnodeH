@@ -41,8 +41,6 @@ export default async function LandingPage() {
   const startHref = user ? (subscribed ? "/dashboard" : "/billing") : "/register";
   const startLabel = subscribed ? "Open dashboard" : "Subscribe";
   const monthHref = user ? (subscribed ? "/dashboard" : "/billing") : "/register?plan=month";
-  const sites10Href = user ? "/billing" : "/register?plan=sites10";
-  const sites20Href = user ? "/billing" : "/register?plan=sites20";
   const monthLabel = subscribed ? "Open dashboard" : "Subscribe";
   const visit = await visitorPlace();
   // Logged-in SA accounts with empty country still resolve ZAR from email; do not let visitor IP override.
@@ -62,10 +60,6 @@ export default async function LandingPage() {
   const rooms = [214, 96, 41];
   const sampleCharts = sampleSpendWatch(sample(64));
   const standard = quote.standard;
-  const half10 = quote.half10;
-  const sites10 = quote.sites10;
-  const half20 = quote.half20;
-  const sites20 = quote.sites20;
   const currencyNote = quote.currency !== "USD" ? ` Prices are in ${quote.name}. PayPal collects US dollars.` : "";
 
   return (
@@ -244,28 +238,13 @@ export default async function LandingPage() {
 
       <section id="pricing" className="band pricing">
         <h2>Simple pricing</h2>
-        <p className="lede">One website starts with a 7-day free trial, then PayPal charges the regular price every 30 days until you cancel. Ten and twenty websites are half price for the first month. Growing businesses use those for multiple websites.{currencyNote}</p>
-        <div className="plans">
+        <p className="lede">One website. Free for {TRIAL_DAYS} days, then {standard} every 30 days until you cancel.{currencyNote}</p>
+        <div className="plans plans-single">
           <article className="offer featured">
-            <span className="offer-tag">7-day free trial</span>
             <h3>1 website</h3>
-            <p className="offer-price">Free for {TRIAL_DAYS} days</p>
-            <p>Then {standard} every 30 days.</p>
+            <p className="offer-price">{standard}</p>
+            <p>Free for {TRIAL_DAYS} days, then {standard} every 30 days.</p>
             <a className="btn" href={monthHref}>{monthLabel}</a>
-          </article>
-          <article className="offer">
-            <span className="offer-tag">50% off the first month</span>
-            <h3>10 websites</h3>
-            <p className="offer-price">{half10}</p>
-            <p>Then {sites10} every 30 days. The same tag goes on each website.</p>
-            <a className="btn" href={sites10Href}>Create a 10-website account</a>
-          </article>
-          <article className="offer">
-            <span className="offer-tag">50% off the first month</span>
-            <h3>20 websites</h3>
-            <p className="offer-price">{half20}</p>
-            <p>Then {sites20} every 30 days. The same tag goes on each website.</p>
-            <a className="btn" href={sites20Href}>Create a 20-website account</a>
           </article>
         </div>
       </section>
@@ -286,7 +265,7 @@ export default async function LandingPage() {
         </details>
         <details>
           <summary>When am I charged?</summary>
-          <p>One website is free for 7 days, then PayPal deducts {standard} every 30 days until you cancel. Ten and twenty websites are half price for the first 30 days ({half10} / {half20}), then {sites10} or {sites20} every 30 days.{currencyNote}</p>
+          <p>One website is free for 7 days, then PayPal deducts {standard} every 30 days until you cancel.{currencyNote}</p>
         </details>
       </section>
 

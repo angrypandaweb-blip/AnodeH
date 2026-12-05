@@ -1,6 +1,7 @@
 import { Mark } from "@/components/Mark";
 import { pageMeta } from "@/lib/seo";
-import { dollars, SITES_10_CENTS, SITES_10_INTRO_CENTS, SITES_20_CENTS, SITES_20_INTRO_CENTS, STANDARD_CENTS, TRIAL_DAYS } from "@/lib/billing";
+import { dollars, STANDARD_CENTS, STANDARD_ZAR, TRIAL_DAYS } from "@/lib/billing";
+import { formatMoney } from "@/lib/residence-currency";
 
 export const metadata = pageMeta("/terms");
 
@@ -28,9 +29,8 @@ export default function TermsPage() {
 
         <h2>Payment</h2>
         <p>
-          One website includes a {TRIAL_DAYS}-day free trial. After the trial, PayPal deducts {dollars(STANDARD_CENTS)} every 30 days until you cancel in PayPal.
-          Ten websites are half price for the first 30 days at {dollars(SITES_10_INTRO_CENTS)}, then {dollars(SITES_10_CENTS)}. Twenty websites are half price for the first 30 days at {dollars(SITES_20_INTRO_CENTS)}, then {dollars(SITES_20_CENTS)}.
-          An account shows these prices in the currency of the country saved at registration. PayPal collects the US dollar amounts.
+          AnodeH has one plan: 1 website. It includes a {TRIAL_DAYS}-day free trial. After the trial, the plan is {formatMoney(STANDARD_ZAR, "ZAR", 0)} per month for South Africa (PayPal collects the US dollar amount of {dollars(STANDARD_CENTS)}) every 30 days until you cancel in PayPal.
+          An account shows the price in the currency of the country saved at registration. PayPal collects the US dollar amount.
         </p>
 
         <h2>Contact</h2>

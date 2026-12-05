@@ -673,7 +673,7 @@ export async function sendMissingReceipts() {
       paymentId: row.id,
       amountCents: row.amount,
       periodEnd: row.period_end,
-      planName: row.amount === 3450 || row.amount === 9450 || row.amount === 14450 ? "First 30 days" : row.amount === 18900 ? "10 websites" : row.amount === 28900 ? "20 websites" : row.amount === 75900 ? "1 year" : "30 days",
+      planName: row.amount === 3450 || row.amount === 1806 || row.amount === 9450 || row.amount === 14450 ? "First 30 days" : row.amount === 18900 ? "10 websites" : row.amount === 28900 ? "20 websites" : row.amount === 75900 ? "1 year" : "30 days",
     });
     if (result.ok) sent += 1;
   }
