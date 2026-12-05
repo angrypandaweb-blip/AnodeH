@@ -88,8 +88,9 @@ h1, h2, .metric strong, .brand-name, .price {
   50% { opacity: 0.24; transform: scale(1.1); }
 }
 @keyframes mark-trace {
-  0%, 100% { opacity: 0.88; filter: brightness(1); }
-  50% { opacity: 1; filter: brightness(1.18); }
+  /* Opacity only — CSS filter would override the SVG glow filter. */
+  0%, 100% { opacity: 0.88; }
+  50% { opacity: 1; }
 }
 @keyframes mark-node {
   0%, 100% { opacity: 0.8; }

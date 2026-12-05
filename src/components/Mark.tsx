@@ -5,9 +5,10 @@ import { useId } from "react";
 export function Mark({ tone = "brand" }: { tone?: "brand" | "light" }) {
   // Glowing circuit-A — no tile plate; soft pulse so it feels alive in the header.
   const uid = useId().replace(/:/g, "");
+  // brand = dark headers (site bar); light = white sidebar / assistant panel
   const teal = tone === "brand" ? "#5eead4" : "#0f766e";
-  const tealMid = tone === "brand" ? "#2dd4bf" : "#14b8a6";
-  const amber = tone === "brand" ? "#ffb547" : "#c2410c";
+  const tealMid = tone === "brand" ? "#2dd4bf" : "#0d9488";
+  const amber = tone === "brand" ? "#ffb547" : "#ea580c";
   const glowId = `markGlow-${uid}`;
   const softId = `markSoft-${uid}`;
 

@@ -54,7 +54,7 @@ export function Assistant({ prices }: { prices?: AssistantPrices }) {
       {open ? (
         <section className="assistant-panel" role="dialog" aria-labelledby={`${listId}-title`}>
           <header className="assistant-head">
-            <Mark />
+            <Mark tone="light" />
             <span>
               <strong id={`${listId}-title`}>AnodeH assistant</strong>
               <small>Answers about this site</small>
