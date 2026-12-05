@@ -119,7 +119,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <div className="app">
           <aside className="sidebar">
             <a className="brand" href="/dashboard">
-              <Mark />
+              <Mark tone="light" />
               <span>
                 <span className="brand-name">AnodeH</span>
                 <small>{brandDomain}</small>
