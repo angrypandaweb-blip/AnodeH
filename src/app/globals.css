@@ -59,8 +59,46 @@ h1, h2, .metric strong, .brand-name, .price {
 }
 .brand { display: flex; gap: 10px; align-items: center; padding: 0 8px; text-decoration: none; }
 .mark {
-  width: 28px; height: 28px; flex: none;
-  display: grid; place-items: center;
+  width: 34px;
+  height: 34px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  overflow: visible;
+}
+.mark-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  display: block;
+}
+.mark-aura {
+  transform-origin: 12px 12.2px;
+  animation: mark-breathe 2.8s ease-in-out infinite;
+}
+.mark-traces {
+  animation: mark-trace 3.4s ease-in-out infinite;
+}
+.mark-node-pulse {
+  transform-origin: center;
+  animation: mark-node 2.2s ease-in-out infinite;
+}
+@keyframes mark-breathe {
+  0%, 100% { opacity: 0.1; transform: scale(0.92); }
+  50% { opacity: 0.24; transform: scale(1.1); }
+}
+@keyframes mark-trace {
+  0%, 100% { opacity: 0.88; filter: brightness(1); }
+  50% { opacity: 1; filter: brightness(1.18); }
+}
+@keyframes mark-node {
+  0%, 100% { opacity: 0.8; }
+  50% { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mark-aura,
+  .mark-traces,
+  .mark-node-pulse { animation: none; }
 }
 .brand-name { display: block; font-size: 20px; line-height: 1; }
 .sidebar .brand-name { color: var(--moss); }
