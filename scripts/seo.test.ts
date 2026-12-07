@@ -9,7 +9,10 @@ for (const page of searchPages) {
   assert.ok(title.length <= 70, title);
 }
 
+assert.equal(SITE, "https://anodeh.co.za");
 assert.equal(LOGO, `${SITE}/logo.png`);
+assert.equal(existsSync("src/app/sitemap.ts"), true);
+assert.equal(existsSync("src/app/robots.ts"), true);
 assert.equal(existsSync("public/logo.png"), true);
 assert.equal(existsSync("public/favicon-48.png"), true);
 assert.equal(existsSync("src/app/icon.png"), true);
