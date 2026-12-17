@@ -24,7 +24,7 @@ const sans = Manrope({ subsets: ["latin"], weight: ["400", "500", "600", "700", 
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  metadataBase: new URL("https://anodeh.co.za"),
+  metadataBase: new URL("https://anodeh.vercel.app"),
   title: { default: "AnodeH", template: "%s · AnodeH" },
   description: home.description,
   applicationName: "AnodeH",
@@ -50,7 +50,7 @@ export const metadata = {
   openGraph: {
     type: "website",
     siteName: "AnodeH",
-    url: "https://anodeh.co.za",
+    url: "https://anodeh.vercel.app",
     title: home.title,
     description: home.description,
   },
@@ -59,10 +59,7 @@ export const metadata = {
     title: home.title,
     description: home.description,
   },
-  robots: { index: true, follow: true },
-  verification: {
-    google: "jDX_WTdutPb1ZMxbs55K_XFQtc0xrytxYSfb4gW9bj0",
-  },
+  robots: { index: false, follow: false },
 };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {

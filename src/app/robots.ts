@@ -1,27 +1,11 @@
 import type { MetadataRoute } from "next";
-import { SITE } from "@/lib/seo";
 
+/** anodeh.co.za is no longer a public index surface — company site is www.anodeh.com. */
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
-      allow: "/",
-      disallow: [
-        "/dashboard",
-        "/activity",
-        "/threats",
-        "/protection",
-        "/settings",
-        "/billing",
-        "/thank-you",
-        "/spam",
-        "/forgot-password",
-        "/reset-password",
-        "/blog/review",
-        "/api/",
-      ],
+      disallow: "/",
     },
-    sitemap: `${SITE}/sitemap.xml`,
-    host: SITE,
   };
 }
