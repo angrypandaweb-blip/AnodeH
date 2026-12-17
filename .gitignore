@@ -7,3 +7,6 @@ data
 .cursor
 *.tsbuildinfo
 .vercel
+
+# Bubblewrap TWA local build (AAB built in CI/agent; do not commit secrets)
+android-twa/
